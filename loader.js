@@ -1,16 +1,16 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const base = 'https://cdn.jsdelivr.net/gh/15279676722/mytool@f9d14b346f019d1699d97a4ebf9093d7d73b9e12';
+    const base = 'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@905408ac6a29b7501b0a56021a696ff79d23461e';
     const controlUrls = [
-        'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool/refs/heads/master/feature_control.js',
-        'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool/refs/heads/master/feature_control.js',
-        'https://raw.githubusercontent.com/15279676722/mytool/refs/heads/master/feature_control.js',
-        'https://raw.githack.com/15279676722/mytool/master/feature_control.js',
-        'https://cdn.jsdelivr.net/gh/15279676722/mytool@master/feature_control.js'
+        'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
+        'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
+        'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
+        'https://raw.githack.com/15279676722/mytool-dist/master/feature_control.js',
+        'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@master/feature_control.js'
     ];
     const commitFeedUrl =
-        'https://gh-proxy.com/https://github.com/15279676722/mytool/commits/master.atom';
+        'https://gh-proxy.com/https://github.com/15279676722/mytool-dist/commits/master.atom';
     const stamp = '?t=' + Date.now();
     const runtimeToken = 'yd-20261204-7f1c9e3b6a2d4f50-b1e7a934';
     function loadFromVersion(path) {
@@ -98,7 +98,7 @@
             if (!match) throw new Error('最新 commit SHA 解析失败');
             const url =
                 'https://gh-proxy.com/https://raw.githubusercontent.com/' +
-                '15279676722/mytool/' + match[1] +
+                '15279676722/mytool-dist/' + match[1] +
                 '/feature_control.js';
             return loadControlUrl(url, -1);
         }).finally(() => clearTimeout(timer));

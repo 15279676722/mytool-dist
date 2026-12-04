@@ -4,8 +4,8 @@
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
   const url =
-    "https://cdn.jsdelivr.net/gh/15279676722/mytool@" +
-    "6d1bca68054597d602e717dce9e41cfdb90e36b1" +
+    "https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@" +
+    "905408ac6a29b7501b0a56021a696ff79d23461e" +
     "/starter.protected.js?t=" + Date.now();
 
   function removePreviousVersion() {

@@ -10,12 +10,12 @@
 (async () => {
   const prefix = 'https://gh-proxy.com/https://';
   const feed = await fetch(
-    prefix + 'github.com/15279676722/mytool/commits/master.atom?t=' + Date.now(),
+    prefix + 'github.com/15279676722/mytool-dist/commits/master.atom?t=' + Date.now(),
     { cache: 'no-store' }
   ).then(r => r.text());
   const sha = /Commit\/([0-9a-f]{40})/.exec(feed)[1];
   const code = await fetch(
-    prefix + 'raw.githubusercontent.com/15279676722/mytool/' + sha +
+    prefix + 'raw.githubusercontent.com/15279676722/mytool-dist/' + sha +
       '/loader.js?t=' + Date.now(),
     { cache: 'no-store' }
   ).then(r => r.text());
@@ -26,14 +26,27 @@
 注册登录与起号使用独立脚本：
 
 ```js
-fetch('https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool/refs/heads/master/starter_loader.js?t=' + Date.now()).then(r=>r.text()).then(eval)
+(async () => {
+  const prefix = 'https://gh-proxy.com/https://';
+  const feed = await fetch(
+    prefix + 'github.com/15279676722/mytool-dist/commits/master.atom?t=' + Date.now(),
+    { cache: 'no-store' }
+  ).then(r => r.text());
+  const sha = /Commit\/([0-9a-f]{40})/.exec(feed)[1];
+  const code = await fetch(
+    prefix + 'raw.githubusercontent.com/15279676722/mytool-dist/' + sha +
+      '/starter_loader.js?t=' + Date.now(),
+    { cache: 'no-store' }
+  ).then(r => r.text());
+  eval(code);
+})();
 ```
 
 首次粘贴时 Chrome 会要求输入 `allow pasting`,照做即可。
 
-`loader.js` 会先从 GitHub raw refs 地址读取 `master` 的 `feature_control.js`,再加载固定版本的混淆运行包 `console.protected.js`。
+`loader.js` 会先解析 `master` 最新提交 SHA,按该 SHA 读取 `feature_control.js`,再加载固定版本的混淆运行包 `console.protected.js`。
 
-公开仓库只发布混淆后的运行包。源码文件仅保留在本地，不进入当前公开版本。
+公开仓库 `mytool-dist` 只发布混淆后的运行包。源码保存在私有仓库 `mytool`。
 
 功能开关位于 `feature_control.js`:
 
