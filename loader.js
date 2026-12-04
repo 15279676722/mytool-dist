@@ -36,6 +36,43 @@
         ].forEach((id) => document.getElementById(id)?.remove());
         return new Promise((resolve) => setTimeout(resolve, 80));
     }
+    function stopAllForServerChange(oldServerId, newServerId) {
+        [
+            'yd_stop', 'sk_stop', 'se_stop', 'er_stop', 'ec_stop',
+            'ac_stop', 'ms_stop', 'gp_close', 'yd_secret_648_close'
+        ].forEach((id) => {
+            const button = document.getElementById(id);
+            if (button) button.click();
+        });
+        const status = document.getElementById('yd_st');
+        if (status) {
+            status.textContent =
+                '检测到切换区服（' + oldServerId + '区 → ' +
+                (newServerId > 0 ? newServerId + '区' : '未读取') +
+                '），所有任务已停止，请重新打开辅助。';
+        }
+        console.warn('[YD] 区服发生变化，任务已停止', {
+            from: oldServerId,
+            to: newServerId
+        });
+    }
+    function monitorServerIdentity() {
+        let observedServerId = 0;
+        setInterval(() => {
+            const current = Number(
+                window.UserInfo && window.UserInfo.ServerID || 0
+            );
+            if (!observedServerId) {
+                if (current > 0) observedServerId = current;
+                return;
+            }
+            if (current !== observedServerId) {
+                const previous = observedServerId;
+                observedServerId = current;
+                stopAllForServerChange(previous, current);
+            }
+        }, 1000);
+    }
     function parseControlVersion(code) {
         const match = /controlVersion\s*:\s*(\d+)/.exec(code);
         return match ? Number(match[1]) : 0;
@@ -130,6 +167,7 @@
                 };
                 window.__YD_LOADER_VERSION_INFO__ = versionInfo;
                 console.log('[YD] 已加载版本', versionInfo);
+                monitorServerIdentity();
             });
         })
         .catch((e) => console.error('[loader] 加载失败:', e));
