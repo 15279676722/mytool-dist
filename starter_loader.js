@@ -3,9 +3,10 @@
 (function () {
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
+  const loaderVersion = "202612050002";
   const url =
     "https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@" +
-    "f9a1ab68afb283f5e33346479dc0c04e673726f9" +
+    "d67517541e87a2df81877b039b54843e29256bf4" +
     "/starter.protected.js?t=" + Date.now();
 
   function removePreviousVersion() {
@@ -30,6 +31,7 @@
     })
     .then((code) => {
       removePreviousVersion();
+      window.__YD_STARTER_LOADER_VERSION__ = loaderVersion;
       window.__YD_PROTECTED_RUNTIME__ = {
         token: runtimeToken,
         issuedAt: Date.now()
