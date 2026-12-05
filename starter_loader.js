@@ -5,7 +5,7 @@
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
   const url =
     "https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@" +
-    "905408ac6a29b7501b0a56021a696ff79d23461e" +
+    "89a1c65df0d0c6b3748bb801e1978a5a80819f0c" +
     "/starter.protected.js?t=" + Date.now();
 
   function removePreviousVersion() {
