@@ -13,7 +13,7 @@
   window.YDFeatureControl = {
     // 功能配置版本。每次修改本文件（开关、区服、提示文字）时，
     // 请把这个数字往上加 1。加载器会读取多个来源并选择版本号最大的文件。
-    controlVersion: 202612040011,
+    controlVersion: 202612040012,
 
     // 总开关：
     // true  = 所有功能按下面的分项开关执行
@@ -76,7 +76,7 @@
       // 神器锻造并自动分解
       artifactForge: true,
       // 神器自动合成
-      artifactCompose: false,
+      artifactCompose: true,
 
       // ---------- 福利和商店 ----------
       // 扫描并购买礼包
