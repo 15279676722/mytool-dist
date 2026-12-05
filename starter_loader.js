@@ -3,11 +3,17 @@
 (function () {
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
-  const loaderVersion = "202612050002";
-  const url =
+  const loaderVersion = "202612050003";
+  const commit = "d67517541e87a2df81877b039b54843e29256bf4";
+  const stamp = "?t=" + Date.now();
+  const urls = [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/" +
+      "15279676722/mytool-dist/" + commit + "/starter.protected.js" + stamp,
+    "https://ghfast.top/https://raw.githubusercontent.com/" +
+      "15279676722/mytool-dist/" + commit + "/starter.protected.js" + stamp,
     "https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@" +
-    "d67517541e87a2df81877b039b54843e29256bf4" +
-    "/starter.protected.js?t=" + Date.now();
+      commit + "/starter.protected.js" + stamp
+  ];
 
   function removePreviousVersion() {
     const stopButton = document.getElementById("ys_start");
@@ -24,11 +30,41 @@
     }
   }
 
-  fetch(url)
-    .then((response) => {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.text();
-    })
+  async function download(index) {
+    const url = urls[index];
+    console.log(
+      "[YDStarter] 加载器 " + loaderVersion +
+      " 开始下载运行包 " + (index + 1) + "/" + urls.length
+    );
+    const response = await fetch(url, {
+      cache: "no-store",
+      mode: "cors"
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const code = await response.text();
+    console.log(
+      "[YDStarter] 运行包下载成功，大小 " + code.length + " 字节"
+    );
+    return code;
+  }
+
+  async function loadWithFallback() {
+    let lastError = null;
+    for (let index = 0; index < urls.length; index++) {
+      try {
+        return await download(index);
+      } catch (error) {
+        lastError = error;
+        console.warn("[YDStarter] 地址失败，尝试备用地址", error);
+      }
+    }
+    throw lastError || new Error("所有运行包地址均不可用");
+  }
+
+  console.log(
+    "[YDStarter] 加载器 " + loaderVersion + " 开始执行，准备加载起号控制台"
+  );
+  loadWithFallback()
     .then((code) => {
       removePreviousVersion();
       window.__YD_STARTER_LOADER_VERSION__ = loaderVersion;
@@ -38,11 +74,15 @@
       };
       try {
         eval(code);
+        console.log(
+          "[YDStarter] 加载成功｜加载器 " + loaderVersion +
+          "｜运行包 d675175"
+        );
       } finally {
         delete window.__YD_PROTECTED_RUNTIME__;
       }
     })
-    .catch((error) =>
-      console.error("[starter_loader] 加载失败:", error)
-    );
+    .catch((error) => {
+      console.error("[YDStarter] 加载失败：", error);
+    });
 })();
