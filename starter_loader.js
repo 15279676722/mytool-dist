@@ -3,8 +3,8 @@
 (function () {
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
-  const loaderVersion = "202612050003";
-  const commit = "d67517541e87a2df81877b039b54843e29256bf4";
+  const loaderVersion = "202612050004";
+  const commit = "9ee19ba51fcf81264a6ae89705b0a43219935650";
   const stamp = "?t=" + Date.now();
   const urls = [
     "https://gh-proxy.com/https://raw.githubusercontent.com/" +
@@ -76,7 +76,7 @@
         eval(code);
         console.log(
           "[YDStarter] 加载成功｜加载器 " + loaderVersion +
-          "｜运行包 d675175"
+          "｜运行包 " + commit.slice(0, 7)
         );
       } finally {
         delete window.__YD_PROTECTED_RUNTIME__;
