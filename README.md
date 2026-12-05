@@ -54,7 +54,7 @@
 - `enabled: false`:全部功能失效。
 - `features` 中某一项为 `false`:只停止对应功能。
 - 缺少控制文件或控制参数不是严格的 `true`:拒绝执行,不会放行。
-- `allowedServerIds: [9]`:只允许当前 `UserInfo.ServerID` 为 9 的账号使用；增加区服时写成 `[9, 10, 11]`。
+- `allowedServerIds: [9000]`:只允许当前 `UserInfo.ServerID` 为 9000 的账号使用；这里填写游戏实际返回值，9 区当前编码为 9000。
 - 修改 `feature_control.js` 并提交到 `master` 后，重新运行加载地址即可生效，不需要清 jsDelivr 缓存或重新发布加载器。
 
 玩家的加载地址固定不变，从 `master` 实时读取最新 `loader.js`；加载器内部再加载固定版本的混淆运行包。更新业务逻辑时只需要重新生成混淆包、提交并更新 `loader.js` 内的固定 SHA，玩家仍使用同一个地址。
