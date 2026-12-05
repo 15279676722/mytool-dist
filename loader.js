@@ -1,7 +1,7 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const base = 'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@905408ac6a29b7501b0a56021a696ff79d23461e';
+    const base = 'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@fc5b5e89e00c4f6a614e657b34744794310662c7';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
@@ -47,8 +47,8 @@
         const status = document.getElementById('yd_st');
         if (status) {
             status.textContent =
-                '检测到切换区服（' + oldServerId + '区 → ' +
-                (newServerId > 0 ? newServerId + '区' : '未读取') +
+                '检测到切换区服（' + (oldServerId / 1000) + '区 → ' +
+                (newServerId > 0 ? (newServerId / 1000) + '区' : '未读取') +
                 '），所有任务已停止，请重新打开辅助。';
         }
         console.warn('[YD] 区服发生变化，任务已停止', {
@@ -163,7 +163,10 @@
                     controlSource: controlResult.url,
                     serverId: Number(
                         window.UserInfo && window.UserInfo.ServerID || 0
-                    ) || '未读取'
+                    ) || '未读取',
+                    compareServerId: Number(
+                        window.UserInfo && window.UserInfo.ServerID || 0
+                    ) / 1000 || '未读取'
                 };
                 window.__YD_LOADER_VERSION_INFO__ = versionInfo;
                 console.log('[YD] 已加载版本', versionInfo);

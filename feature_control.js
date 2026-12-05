@@ -13,7 +13,7 @@
   window.YDFeatureControl = {
     // 功能配置版本。每次修改本文件（开关、区服、提示文字）时，
     // 请把这个数字往上加 1。加载器会读取多个来源并选择版本号最大的文件。
-    controlVersion: 202612040010,
+    controlVersion: 202612040011,
 
     // 总开关：
     // true  = 所有功能按下面的分项开关执行
@@ -24,10 +24,9 @@
     deniedMessage: "该功能已失效，请联系管理员",
 
     // 允许使用辅助的区服 ID 数组。
-    // 这里填写游戏实际返回的 UserInfo.ServerID，不是界面上的区服序号。
-    // 当前 9 区在游戏内部编码为 9000；要增加区服时填写对应 ServerID。
+    // 这里填写界面上的区服序号。运行时会用 UserInfo.ServerID / 1000 比较。
     // 数组为空、读不到当前区服、或当前区服不在数组内时，所有功能都不可用。
-    allowedServerIds: [9000],
+    allowedServerIds: [9],
 
     // 区服不匹配时显示的提示文字。
     serverDeniedMessage: "当前账号所在区服未获授权，请联系qq2043037861",
