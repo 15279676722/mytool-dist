@@ -1,8 +1,9 @@
-// starter_loader.js —�?单独加载注册登录与起号脚�?
+// starter_loader.js —— 单独加载注册登录与起号脚本
+
 (function () {
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
-  const loaderVersion = "202612072032";
+  const loaderVersion = "202612072038";
   const commit = "37c6a02732a954602d12e97fc5109c18ee03a339";
   const stamp = "?t=" + Date.now();
   const urls = [
@@ -32,7 +33,7 @@
   async function download(index) {
     const url = urls[index];
     console.log(
-      "[YDStarter] 加载�?" + loaderVersion +
+      "[YDStarter] 加载器 " + loaderVersion +
       " 开始下载运行包 " + (index + 1) + "/" + urls.length
     );
     const response = await fetch(url, {
@@ -61,7 +62,7 @@
   }
 
   console.log(
-    "[YDStarter] 加载�?" + loaderVersion + " 开始执行，准备加载起号控制�?
+    "[YDStarter] 加载器 " + loaderVersion + " 开始执行，准备加载起号控制台"
   );
   loadWithFallback()
     .then((code) => {
@@ -82,6 +83,6 @@
       }
     })
     .catch((error) => {
-      console.error("[YDStarter] 加载失败�?, error);
+      console.error("[YDStarter] 加载失败：", error);
     });
 })();
