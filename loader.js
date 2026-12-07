@@ -1,7 +1,7 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const base = 'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@161f196458b7ea6028d7c5d4109eea4eee74f6e7';
+    const base = 'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@18a7e0ac9b64bbe67e53d9d820f748f2af314f89';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
@@ -32,14 +32,15 @@
             'yd_merit_shop_panel',
             'yd_gift_panel',
             'yd_secret_648_panel',
-            'yd_secret_purchase_panel'
+            'yd_secret_purchase_panel',
+            'yd_partner_panel'
         ].forEach((id) => document.getElementById(id)?.remove());
         return new Promise((resolve) => setTimeout(resolve, 80));
     }
     function stopAllForServerChange(oldServerId, newServerId) {
         [
             'yd_stop', 'sk_stop', 'se_stop', 'er_stop', 'ec_stop',
-            'ac_stop', 'ms_stop', 'gp_close', 'yd_secret_648_close'
+            'ac_stop', 'ms_stop', 'gp_close', 'yd_secret_648_close', 'yd_pt_stop'
         ].forEach((id) => {
             const button = document.getElementById(id);
             if (button) button.click();
