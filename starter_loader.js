@@ -3,8 +3,8 @@
 (function () {
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
-  const loaderVersion = "202612072222";
-  const commit = "786a07f443774b2fd02ad29bd09918090231a1f4";
+  const loaderVersion = "202612072237";
+  const commit = "7d5476de26b0df067d8e6d4b5d250fda806b30e2";
   const stamp = "?t=" + Date.now();
   const urls = [
     "https://gh-proxy.com/https://raw.githubusercontent.com/" +
@@ -20,7 +20,11 @@
     if (stopButton && stopButton.textContent.includes("停止")) {
       stopButton.click();
     }
-    ["yd_starter_panel", "yd_starter_toggle"].forEach((id) => {
+    const stopDaily = document.getElementById("ys_daily_run");
+    if (stopDaily && stopDaily.textContent.includes("停止")) {
+      stopDaily.click();
+    }
+    ["yd_starter_panel", "yd_starter_toggle", "yd_daily_tasks_panel", "yd_daily_sub_modal"].forEach((id) => {
       document.getElementById(id)?.remove();
     });
     try {
