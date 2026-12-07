@@ -1,10 +1,9 @@
-// starter_loader.js —— 单独加载注册登录与起号脚本
-
+// starter_loader.js —�?单独加载注册登录与起号脚�?
 (function () {
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
-  const loaderVersion = "202612072011";
-  const commit = "1c9dde5fedd847c440f2f8f365c5be8400b7e200";
+  const loaderVersion = "202612072028";
+  const commit = "1b3ddef01e1d635a962ba47c4e1dc20e63265349";
   const stamp = "?t=" + Date.now();
   const urls = [
     "https://gh-proxy.com/https://raw.githubusercontent.com/" +
@@ -33,7 +32,7 @@
   async function download(index) {
     const url = urls[index];
     console.log(
-      "[YDStarter] 加载器 " + loaderVersion +
+      "[YDStarter] 加载�?" + loaderVersion +
       " 开始下载运行包 " + (index + 1) + "/" + urls.length
     );
     const response = await fetch(url, {
@@ -62,7 +61,7 @@
   }
 
   console.log(
-    "[YDStarter] 加载器 " + loaderVersion + " 开始执行，准备加载起号控制台"
+    "[YDStarter] 加载�?" + loaderVersion + " 开始执行，准备加载起号控制�?
   );
   loadWithFallback()
     .then((code) => {
@@ -83,6 +82,6 @@
       }
     })
     .catch((error) => {
-      console.error("[YDStarter] 加载失败：", error);
+      console.error("[YDStarter] 加载失败�?, error);
     });
 })();
