@@ -13,7 +13,7 @@
   window.YDFeatureControl = {
     // 功能配置版本。每次修改本文件（开关、区服、提示文字）时，
     // 请把这个数字往上加 1。加载器会读取多个来源并选择版本号最大的文件。
-    controlVersion: 202612070013,
+    controlVersion: 202612080001,
 
     // 总开关：
     // true  = 所有功能按下面的分项开关执行
@@ -65,6 +65,8 @@
       chestReplaceThreshold: true,
       // 调整装备属性优先级
       chestPriorityConfig: true,
+      // 开箱至尊目标属性保留（如连击+击晕）
+      chestSupremeAttr: true,
       // 设置装备回收方式（出售/分解）
       equipRefineRecycle: true,
       // 一键精炼
