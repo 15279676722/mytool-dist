@@ -13,7 +13,7 @@
   window.YDFeatureControl = {
     // 功能配置版本。每次修改本文件（开关、区服、提示文字）时，
     // 请把这个数字往上加 1。加载器会读取多个来源并选择版本号最大的文件。
-    controlVersion: 202612090002,
+    controlVersion: 202612090003,
 
     // 总开关：
     // true  = 所有功能按下面的分项开关执行
@@ -32,6 +32,7 @@
     serverDeniedMessage: "当前账号所在区服未获授权，请联系qq2043037861",
 
     features: {
+      petSkillRefine: true,
       // 安卓宝石购买、6级合成、双色逐级合成
       gemAutomation: true,
       // ---------- 秘境寻宝 ----------
