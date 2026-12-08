@@ -1,7 +1,7 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const base = 'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@afe61c138ed008dac71e308186dd0af0ad2b4ff8';
+    const base = 'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@f04aaa82975bf290d8363da1dd5feba355482aea';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
@@ -24,6 +24,7 @@
         if (closeButton) closeButton.click();
         [
             'yd_console_box',
+            'yd_gem_panel',
             'yd_soul_panel',
             'yd_soul_evolve_panel',
             'yd_einherjar_refine_panel',
