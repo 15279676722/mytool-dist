@@ -3,8 +3,8 @@
 (function () {
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
-  const loaderVersion = "202612100037";
-  const commit = "74d8dfbf0103b8245b3628db51eb8ab779733971";
+  const loaderVersion = "202612100110";
+  const commit = "5797d12b009cdb2d517f5435e0eb6ca87d9609f1";
   const stamp = "?t=" + Date.now();
   const urls = [
     "https://gh-proxy.com/https://raw.githubusercontent.com/" +
