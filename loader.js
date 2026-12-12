@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797075160183;
-    const releaseNotes = ["指定电脑新增礼包中心，可按分类、道具名称、编号、价格与状态筛选。","支持批量勾选常规礼包，活动和特殊礼包仅供查询。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/ee00713cc50d61e31d59ad8da283e111b107103f';
+    const release = 1797076694224;
+    const releaseNotes = ["礼包中心新增秘境寻宝分类，修复名称和编号不一致导致搜索漏项的问题。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/468a98e5e6e287840c8b3ca18f957cc9783d9ce9';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
