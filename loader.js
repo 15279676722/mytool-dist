@@ -1,8 +1,8 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797071474300;
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/793406b2003c98d39a7da9e4ac23fb9c92e3cf02';
+    const release = 1797071572581;
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/023d00aa467178ce77ae1b9fa27bec896b5b2890';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
