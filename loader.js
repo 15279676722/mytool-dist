@@ -1,8 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797071572581;
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/023d00aa467178ce77ae1b9fa27bec896b5b2890';
+    const release = 1797074538640;
+    const releaseNotes = ["至尊换装仅在目标属性命中且战力提升时执行，原留箱停手配置也改为自动换装。","确认穿戴后出售旧装备并继续开箱，换装未确认时暂停出售。","更新前可查看改动，勾选以后跳过确认即可记住选择。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/f420a384644d6b85509b8ba1e0cd077d54c66dfc';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
@@ -146,6 +147,30 @@
         }).finally(() => clearTimeout(timer));
     }
     function watchUpdates(box) {
+        async function approveUpdate(code) {
+            const pref='yd_skip_update_confirm';
+            try {if(localStorage.getItem(pref)==='1')return true;} catch {}
+            const notes=JSON.parse(/const releaseNotes = (\[.*?\]);/.exec(code)?.[1]||'[]');
+            const dialog=document.createElement('dialog');
+            dialog.id='yd_update_dialog';
+            dialog.style.cssText='margin:auto;padding:20px;width:min(370px,85vw);border:1px solid #b99e60;border-radius:14px;background:#15231d;color:#edf2dc;font:14px/1.6 sans-serif;box-shadow:0 0 0 100vmax #0008';
+            dialog.innerHTML='<strong style="font-size:18px;color:#ffdf99">跃动控制台 · 本次更新</strong><ul style="padding-left:20px"></ul><p style="color:#efbf87">更新会停止当前任务，完成后请手动启动。</p><label style="display:block;cursor:pointer;padding:8px 0"><input type="checkbox"> 以后跳过确认，点击更新直接加载</label><div style="text-align:right"><button style="padding:8px 15px;border-radius:6px">暂不更新</button> <button style="padding:8px 15px;background:#246a51;color:white;border-radius:6px">确认更新</button></div>';
+            for(const note of notes.length?notes:['发现新版控制台']){
+                const li=document.createElement('li');li.textContent=note;dialog.querySelector('ul').append(li);
+            }
+            document.body.append(dialog);
+            return new Promise(resolve=>{
+                const [cancel,ok]=dialog.querySelectorAll('button');
+                cancel.onclick=()=>dialog.close('cancel');
+                ok.onclick=()=>dialog.close('ok');
+                dialog.onclose=()=>{
+                    const accepted=dialog.returnValue==='ok'&&box.isConnected;
+                    if(accepted&&dialog.querySelector('input').checked)try{localStorage.setItem(pref,'1')}catch{}
+                    dialog.remove();resolve(accepted);
+                };
+                dialog.showModal();
+            });
+        }
         const button = document.createElement('button');
         button.id = 'yd_update';
         button.type = 'button';
@@ -176,6 +201,7 @@
                 button.title='更新控制台，运行中的任务会停止';
                 if (!apply) return;
 
+                if(!await approveUpdate(code))return;
                 await (0,eval)(code);
                 if (box.isConnected) throw Error('新版未加载，请重试');
             } catch(e) {
