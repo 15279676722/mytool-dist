@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797074538640;
-    const releaseNotes = ["至尊换装仅在目标属性命中且战力提升时执行，原留箱停手配置也改为自动换装。","确认穿戴后出售旧装备并继续开箱，换装未确认时暂停出售。","更新前可查看改动，勾选以后跳过确认即可记住选择。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/f420a384644d6b85509b8ba1e0cd077d54c66dfc';
+    const release = 1797075160183;
+    const releaseNotes = ["指定电脑新增礼包中心，可按分类、道具名称、编号、价格与状态筛选。","支持批量勾选常规礼包，活动和特殊礼包仅供查询。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/ee00713cc50d61e31d59ad8da283e111b107103f';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
