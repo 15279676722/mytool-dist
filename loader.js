@@ -1,8 +1,8 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797070168606;
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/b4f539d6a4188d4d3314464d47c5d71e6f77119b';
+    const release = 1797071172279;
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e724d68eca389049bbbcdae53f4707df4623a0a2';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
@@ -175,12 +175,12 @@
                 button.hidden=false;
                 button.title='更新控制台，运行中的任务会停止';
                 if (!apply) return;
-                if (box.querySelector('#yd_stop') && !confirm('更新会停止当前控制台任务，完成后需手动启动。继续更新？')) return;
+
                 await (0,eval)(code);
                 if (box.isConnected) throw Error('新版未加载，请重试');
             } catch(e) {
                 console.warn('[YD] 版本检查或更新失败',e);
-                if (apply) alert('更新失败，'+e.message);
+                if (apply) {button.title='更新失败，'+e.message; const status=box.querySelector('#yd_st'); if(status)status.textContent=button.title;}
             } finally {
                 clearTimeout(timeout);checking=false;
                 if (apply) {updating=false;button.disabled=false;button.textContent='更新';}
