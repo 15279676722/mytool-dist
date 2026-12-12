@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797087754873;
-    const releaseNotes = ["开箱新增"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/7affdd864a1a99e17d53ee5094de4dedddd24df2';
+    const release = 1797088551812;
+    const releaseNotes = ["活动新增幸运扭蛋、月光宝盒。支持抽取时兑换勾选商品，648 券礼包按需补购，默认 0 份。","新增家园，支持分地块选种、施肥收获、任务领奖、均衡训练和加速券。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/72b5b32282a4a6283644634fc9ba8f781f8716c1';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
