@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797076694224;
-    const releaseNotes = ["礼包中心新增秘境寻宝分类，修复名称和编号不一致导致搜索漏项的问题。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/468a98e5e6e287840c8b3ca18f957cc9783d9ce9';
+    const release = 1797087754873;
+    const releaseNotes = ["开箱新增"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/7affdd864a1a99e17d53ee5094de4dedddd24df2';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
