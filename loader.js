@@ -1,7 +1,8 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/1d052ab1a9fb74e4dcc50dc31480c13264e43e1e';
+    const release = 1797069861270;
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/f14e31c29abb732308297e5d1b856234d2091ec5';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
@@ -20,6 +21,7 @@
         });
     }
     function closePreviousConsole() {
+        for (const id of ['yd_stop','sk_stop','soc_stop','er_stop','ec_stop','ac_stop','ms_stop','gp_close','yd_secret_648_close','yd_pt_stop']) document.getElementById(id)?.click();
         const closeButton = document.getElementById('yd_close');
         if (closeButton) closeButton.click();
         [
@@ -58,9 +60,10 @@
             to: newServerId
         });
     }
-    function monitorServerIdentity() {
+    function monitorServerIdentity(box) {
         let observedServerId = 0;
-        setInterval(() => {
+        const timer = setInterval(() => {
+            if (!box.isConnected) {clearInterval(timer);return;}
             const current = Number(
                 window.UserInfo && window.UserInfo.ServerID || 0
             );
@@ -142,8 +145,54 @@
             return loadControlUrl(url, -1);
         }).finally(() => clearTimeout(timer));
     }
-    Promise.all([loadControl(), loadFromVersion('console.protected.js')])
+    function watchUpdates(box) {
+        const button = document.createElement('button');
+        button.id = 'yd_update';
+        button.type = 'button';
+        button.hidden = true;
+        button.textContent = '更新';
+        button.style.cssText = 'padding:6px 9px;background:#126451;border:1px solid #70ddae;border-radius:7px;color:white;cursor:pointer';
+        for (const ev of ['mousedown','touchstart']) button.addEventListener(ev, e=>e.stopPropagation());
+        box.querySelector('#yd_console_min').before(button);
+        let checking=false, updating=false, latest=release;
+        async function check(apply=false) {
+            if (!box.isConnected) {clearInterval(timer);return;}
+            if (updating || (!apply && checking)) return;
+            checking=true;
+            if (apply) {updating=true;button.disabled=true;button.textContent='更新中';}
+            const abort=new AbortController(), timeout=setTimeout(()=>abort.abort(),12000);
+            try {
+                const r=await fetch('https://raw.githubusercontent.com/15279676722/mytool-dist/master/loader.js?t='+Date.now(),{cache:'no-store',signal:abort.signal,redirect:'error'});
+                if (!r.ok) throw Error('HTTP '+r.status);
+                const code=await r.text();
+                const version=Number(/const release = ([0-9]+);/.exec(code)?.[1]);
+                if (!box.isConnected) return;
+                if (!(version>release && version>=latest)) {
+                    if (apply) throw Error('未取得最新版，请稍后重试');
+                    return;
+                }
+                latest=version;
+                button.hidden=false;
+                button.title='更新控制台，运行中的任务会停止';
+                if (!apply) return;
+                if (box.querySelector('#yd_stop') && !confirm('更新会停止当前控制台任务，完成后需手动启动。继续更新？')) return;
+                await (0,eval)(code);
+                if (box.isConnected) throw Error('新版未加载，请重试');
+            } catch(e) {
+                console.warn('[YD] 版本检查或更新失败',e);
+                if (apply) alert('更新失败，'+e.message);
+            } finally {
+                clearTimeout(timeout);checking=false;
+                if (apply) {updating=false;button.disabled=false;button.textContent='更新';}
+            }
+        }
+        button.onclick=()=>check(true);
+        const timer=setInterval(()=>check(),180000);
+        check();
+    }
+    return Promise.all([loadControl(), loadFromVersion('console.protected.js')])
         .then(([controlResult, code]) => {
+            new Function(code);
             eval(controlResult.code);
             window.__YD_CONTROL_SOURCE__ = controlResult.url;
             window.__YD_CONTROL_VERSION__ = controlResult.version;
@@ -172,7 +221,8 @@
                 };
                 window.__YD_LOADER_VERSION_INFO__ = versionInfo;
                 console.log('[YD] 已加载版本', versionInfo);
-                monitorServerIdentity();
+                const box=document.getElementById('yd_console_box');
+                if (box) {monitorServerIdentity(box);watchUpdates(box);}
             });
         })
         .catch((e) => console.error('[loader] 加载失败:', e));
