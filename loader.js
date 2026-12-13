@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797137492554;
-    const releaseNotes = ["秘境648补购改为总上限扣减，买完归零不再复购","幸运扭蛋与月光宝盒支持同时运行（648补购串行防撞）","活动栏改为一行一个二级列表"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/0ea3572106ed69a7efef16abb6d82ad5ffe38d39';
+    const release = 1797171173275;
+    const releaseNotes = ["降魔更名为「上古战场」，取消半自动改为功能开关自由组合","独立用气整合为开关（缺气买99，刷开局阶段不用气）","刷开局命中目标支持自动衔接推关，新增7×5可视化格子阵容蓝图","低于4级自动吃丹药升4级（缺丹直买），推关翻车自动复活续打"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d0c3f44a02d1f6f82f419f60a143ef9f6bacb3a9';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
