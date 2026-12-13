@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797176469416;
+    const release = 1797176748493;
     const releaseNotes = ["上古战场默认阵容改为32后羿+1孙悟空(D2/E2/E3)，丹药自动升4级不再设开关","扩格优先凑2×2方块，前期自动用最多4个6级哪吒(2×2)打工过渡","后羿有空位直接铺场不合成，满格后自动4→5→6合成并逐步将哪吒全换为6级后羿"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a324f5c0c9f08c7bcdf449632734d20887ca1285';
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/0f15f2486b2915bbbe96e64a2a4f4240091ad4e0';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
