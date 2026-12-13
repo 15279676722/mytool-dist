@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797135044140;
-    const releaseNotes = ["更新检测并行读取三个 GitHub 地址，自动选择有效的最高版本。","魔兽强化显示错误码与材料缺口，限频时等待重试。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/bcfab810459b218ba3974127d7dc7aefdf1f6f6d';
+    const release = 1797135345097;
+    const releaseNotes = ["神器合成默认开启缺料补购，仅补齐勾选的混沌火焰（500钻/个）和百炼石（300钻/个）。可在合成面板关闭，连续合成会持续消耗钻石。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/b59bf08034d67d26565a450d523c2e250242bc69';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
