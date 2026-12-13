@@ -15,7 +15,7 @@
   const state = {
     busy: false, running: false, unconfirmed: false, mode: 'normal', opening: null,
     owner: null, actor: '', token: 0, timer: null, panel: null, logs: [],
-    action: '未启动', refreshed: 0, lastRound: 0, rejected: new Set(),
+    action: '未启动', refreshed: 0, lastRound: 0, rejected: new Set(), parkedNezha: new Set(),
     lastChargeAt: 0, buyCooldownUntil: 0, elixirCooldownUntil: 0, reviveCooldownUntil: 0
   };
   const defaults = () => ({
@@ -371,9 +371,10 @@
         const b2 = benchNezha.find(t => t.uid !== b1.uid && Number(t.level) === lv);
         if (b2) return { kind: '哪吒合成', method: 'sendHeroCompRequest', args: [b1.uid, b2.uid], tag: 14705, key: 'nz_bmerge:' + b2.uid };
       }
-      // 3d. 上阵打工哪吒（最多 4 个，优先避开悟空蓝图格）
-      if (deployedNezha.length < 4 && benchNezha.length) {
-        const nz = benchNezha[0];
+      // 3d. 上阵打工哪吒（最多 4 个，优先避开悟空蓝图格；已被替换让位给后羿的哪吒本关不再拉回棋盘）
+      const deployableNezha = benchNezha.filter(nz => !state.parkedNezha.has(nz.uid));
+      if (deployedNezha.length < 4 && deployableNezha.length) {
+        const nz = deployableNezha[0];
         const opts = placements(g, nz, b, false);
         const pick = opts.find(p => !footprint(g, nz, p.row, p.col).some(pt => wukongCells.has(uidPos(pt.row, pt.col)))) || opts[0];
         if (pick) return { kind: '哪吒打工上阵', method: 'sendHeroChangePosRequest', args: [[nz.uid], [pick.pos]], tag: 14704, key: 'nz_place:' + nz.uid + ':' + pick.pos, hero: nz, target: pick };
@@ -405,7 +406,7 @@
     // 4. 后羿 (1001) 与其他蓝图神灵逻辑：
     //    核心规则：后羿有空位就直接上阵不合成；场上没空位了才把 2个4级合5级 -> 2个5级合6级；还放不下就逐个撤下打工哪吒腾出4格！
     const targetBench = bench.filter(h => wantedSet.has(Number(h.id)) && Number(h.id) !== 1002)
-      .sort((a, b) => Number(a.id !== 1001) - Number(b.id !== 1001) || Number(b.level) - Number(a.level));
+      .sort((a, b) => Number(a.pos !== -2) - Number(b.pos !== -2) || Number(a.id !== 1001) - Number(b.id !== 1001) || Number(b.level) - Number(a.level));
 
     if (targetBench.length) {
       const h = targetBench[0], hid = Number(h.id);
@@ -437,17 +438,24 @@
         if (pair.length >= 2) return { kind: '满格合成腾位', method: 'sendHeroCompRequest', args: [pair[0].uid, pair[1].uid], tag: 14705, key: 'board_merge:' + pair[1].uid };
       }
 
-      // 4d. 场上已满且无法再合出空位 -> 撤掉 1 个打工哪吒（等级最低优先），立刻腾出 4 个格子换上后羿！
+      // 4d. 场上已满且无法再合出空位 -> 把 1 个打工哪吒换入暂存区（占1暂存槽换出棋盘4格给后羿）；若暂存区也满则先撤回备战，等暂存区后羿上阵后再把哪吒塞回暂存区！
       if (deployedNezha.length) {
         const dropNz = deployedNezha.slice().sort((a, b) => Number(a.level) - Number(b.level))
           .find(nz => !state.rejected.has('replace_nz:' + nz.uid));
-        if (dropNz) return { kind: '替换打工哪吒', method: 'sendHeroChangePosRequest', args: [[dropNz.uid], [-1]], tag: 14704, key: 'replace_nz:' + dropNz.uid, hero: dropNz };
+        if (dropNz) {
+          state.parkedNezha.add(dropNz.uid);
+          const dest = freeStaging > 0 ? -2 : -1;
+          return { kind: dest === -2 ? '哪吒换入暂存区' : '撤下哪吒腾4格', method: 'sendHeroChangePosRequest', args: [[dropNz.uid], [dest]], tag: 14704, key: 'replace_nz:' + dropNz.uid, hero: dropNz };
+        }
       }
     }
 
     // 5. 后期收尾：即使备战区暂时没后羿，若棋盘已全解锁且场上已满、还有4/5级同级后羿可合出空位，或暂存区有空位保存有用卡
     if (freeStaging > 0) {
-      const keep = refreshBench.find(h => (wantedSet.has(Number(h.id)) || (needNezha && Number(h.id) === 1003)) && !state.rejected.has('stage:' + h.uid));
+      // 暂存区不管哪吒(4格)还是后羿(1格)都只占1槽位：优先保留被换下的高星哪吒或有用神灵
+      const keep = refreshBench
+        .filter(h => (wantedSet.has(Number(h.id)) || Number(h.id) === 1003) && !state.rejected.has('stage:' + h.uid))
+        .sort((a, b) => Number(b.id === 1003) - Number(a.id === 1003) || Number(b.level) - Number(a.level))[0];
       if (keep) return { kind: '放入暂存区', method: 'sendHeroChangePosRequest', args: [[keep.uid], [-2]], tag: 14704, key: 'stage:' + keep.uid, hero: keep };
     }
     return null;
@@ -878,7 +886,7 @@
           return;
         }
 
-        if (round !== state.lastRound) { state.lastRound = round; state.refreshed = 0; state.rejected.clear(); log('当前第 ' + round + ' 关，目标通关 ' + cfg.stopRound + ' 关'); }
+        if (round !== state.lastRound) { state.lastRound = round; state.refreshed = 0; state.rejected.clear(); state.parkedNezha.clear(); log('当前第 ' + round + ' 关，目标通关 ' + cfg.stopRound + ' 关'); }
 
         // 2. 自动选技能（按开关）
         const selection = findView('BulwarkAbilitySelectPanel');
@@ -952,7 +960,7 @@
           if (plan) {
             log('第' + round + '关 · ' + plan.kind + (plan.hero ? ' ' + (Number(plan.hero.id) === 0 ? '地块' : heroName(g, plan.hero.id)) : '') + (plan.target ? ' → ' + String.fromCharCode(65 + plan.target.col) + (plan.target.row + 1) : ''));
             try { await native(m, plan); synchronizeReadyView(m, view); }
-            catch (e) { if (['扩格', '放入暂存区', '撤下腾位', '撤下过渡卡', '按蓝图上阵'].includes(plan.kind) && e.rejectedReply) { state.rejected.add(plan.key); log(plan.kind + '未通过，尝试其他方案'); } else throw e; }
+            catch (e) { if (['扩格', '放入暂存区', '撤下腾位', '撤下过渡卡', '哪吒换入暂存区', '撤下哪吒腾4格', '挪位腾2×2给哪吒'].includes(plan.kind) && e.rejectedReply) { state.rejected.add(plan.key); log(plan.kind + '未通过，尝试其他方案'); } else throw e; }
             return;
           }
 
@@ -1197,7 +1205,7 @@
         state.opening = { attempt: Number(g.BulwarkModel.info && g.BulwarkModel.info.round) > 0 ? 1 : 0, spent: 0, missed: false, weakFallback: false, awaitViewUntil: 0 };
       } else state.opening = null;
       state.mode = mode; state.owner = g; state.actor = String(g.actorModel && g.actorModel.actorID || ''); state.running = true;
-      const token = ++state.token; state.lastRound = 0; state.refreshed = 0; state.rejected.clear();
+      const token = ++state.token; state.lastRound = 0; state.refreshed = 0; state.rejected.clear(); state.parkedNezha.clear();
       log(mode === 'opening'
         ? '开始刷开局：' + (cfg.openingContinue ? '命中后自动无缝转入推关' : '命中后暂停手选') + '；开局阶段不用气；钻石上限 ' + cfg.openingDiamondLimit
         : '开始上古战场推关（至通关' + cfg.stopRound + '关）：' + [cfg.autoLayout ? '自动布阵开战' : '手动布阵开战', cfg.autoSkill ? '自动选技' : '', cfg.autoFire ? '全程用气' : '', '自动丹药升4级', cfg.autoRevive ? '翻车复活' : ''].filter(Boolean).join(' + '));
