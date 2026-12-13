@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797135345097;
-    const releaseNotes = ["神器合成默认开启缺料补购，仅补齐勾选的混沌火焰（500钻/个）和百炼石（300钻/个）。可在合成面板关闭，连续合成会持续消耗钻石。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/b59bf08034d67d26565a450d523c2e250242bc69';
+    const release = 1797135560842;
+    const releaseNotes = ["秘境寻宝新增648礼包自动补购，按角色和活动设置每次缺骰补购份数。默认0关闭，启用后替代钻石补骰，每笔最多99份，反复缺骰会再次扣券，无二次弹窗。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/b6e27d6c5e4544681c15ef105a93fcbc45a0e4fc';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
