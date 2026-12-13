@@ -1089,13 +1089,27 @@
           '<div style="flex:1;min-width:200px"><div data-bp-summary style="font-size:13px;color:#cfe4f2"></div><div style="font-size:12px;color:#8aa7bc;margin-top:6px">操作：先在上方选一个神灵，再点左侧网格放置（按游戏真实占格形状铺放）；点击已放神灵或选「橡皮擦」可移除。</div></div>' +
         '</div>' +
       '</section>' +
-      '<div style="margin-top:12px;display:flex;justify-content:space-between"><b>全部技能优先级 · 数字越小越优先</b><select data-filter><option value="all">全部技能</option><option value="1001">后羿</option><option value="1002">孙悟空</option><option value="1005">雷震子</option><option value="0">通用</option><option value="other">其他神灵</option></select></div>' +
-      '<div style="color:#9cb3bc;font-size:12px">只有当次真实候选中的技能会被选择；禁用的不会选，全部禁用时暂停。</div>' +
-      '<div data-skills style="margin-top:8px;max-height:300px;overflow:auto"></div>' +
+      '<section style="margin-top:12px;padding:12px;border:1px solid #49666e;border-radius:10px;background:#13232a">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+          '<b style="color:#ffe0a1">技能优先级配置（左侧按英雄/公共筛选拖入右侧，右侧可上下拖动重排）</b>' +
+          '<div style="display:flex;gap:6px"><button data-queue-clear style="background:#5a2b30;border-color:#c9767e">清空右侧</button><button data-queue-reset>恢复默认35项</button></div>' +
+        '</div>' +
+        '<div data-skill-tabs style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"></div>' +
+        '<div class="yd-skill-board" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start">' +
+          '<div style="background:#0d1920;border:1px solid #2d4652;border-radius:8px;padding:8px">' +
+            '<div style="font-size:12px;color:#9fc5d6;margin-bottom:6px"><b>技能池</b> · 拖到右侧或点「+」按顺序加入</div>' +
+            '<div data-skill-pool style="max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:5px"></div>' +
+          '</div>' +
+          '<div data-skill-dropzone style="background:#0d1c19;border:1px dashed #4a8c76;border-radius:8px;padding:8px;min-height:180px">' +
+            '<div style="font-size:12px;color:#92e8c1;margin-bottom:6px"><b>最终优先级队列</b>（<span data-queue-count>0</span> 项 · #1 最优先 · 可上下拖动排序）</div>' +
+            '<div data-skills style="max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:5px;min-height:120px"></div>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
       '<pre data-logs style="white-space:pre-wrap;max-height:140px;overflow:auto;background:#0a1419;padding:10px;border-radius:8px;font:12px/1.6 monospace"></pre>';
 
     const style = w.document.createElement('style');
-    style.textContent = '#yd_bulwark_automation input:not([type=checkbox]),#yd_bulwark_automation select{background:#0e1b21;color:#dfedeb;border:1px solid #426261;border-radius:6px;padding:5px;box-sizing:border-box}#yd_bulwark_automation input[type=checkbox]{accent-color:#80c8ac}#yd_bulwark_automation button{background:#294641;color:#e5f0ec;border:1px solid #668a7b;border-radius:7px;padding:6px 10px;cursor:pointer}#yd_bulwark_automation button:disabled{opacity:.5;cursor:default}';
+    style.textContent = '#yd_bulwark_automation input:not([type=checkbox]),#yd_bulwark_automation select{background:#0e1b21;color:#dfedeb;border:1px solid #426261;border-radius:6px;padding:5px;box-sizing:border-box}#yd_bulwark_automation input[type=checkbox]{accent-color:#80c8ac}#yd_bulwark_automation button{background:#294641;color:#e5f0ec;border:1px solid #668a7b;border-radius:7px;padding:6px 10px;cursor:pointer}#yd_bulwark_automation button:disabled{opacity:.5;cursor:default}@media(max-width:640px){#yd_bulwark_automation .yd-skill-board{grid-template-columns:1fr!important}}.yd-drag-over{outline:2px solid #7ce3be!important;background:#1a3d33!important}.yd-drop-before{border-top:2px solid #7ce3be!important}';
     panel.appendChild(style);
     w.document.body.appendChild(panel);
 
@@ -1202,27 +1216,136 @@
       save(); openingRows();
     };
 
-    function rows() {
-      const host = field('[data-skills]'), scroll = host.scrollTop, filter = field('[data-filter]').value, map = new Map(catalog(g).map(a => [a.id, a]));
-      host.innerHTML = cfg.order.map((id, i) => {
-        const a = map.get(id); if (!a) return '';
-        if (filter !== 'all' && (filter === 'other' ? [0, 1001, 1002, 1005].includes(a.heroId) : a.heroId !== Number(filter))) return '';
-        return '<div data-skill="' + id + '" style="display:grid;grid-template-columns:26px 52px 1fr 58px;gap:8px;padding:10px 4px;border-bottom:1px solid #304249;align-items:center"><input data-enable type="checkbox" ' + (!cfg.disabled.includes(id) ? 'checked' : '') + '><input data-rank type="number" min="1" max="' + cfg.order.length + '" value="' + (i + 1) + '" style="width:46px"><div><b>' + esc(a.name) + '</b><div style="color:#aac0c8;font-size:12px">' + esc(a.desc) + '</div><small style="color:#7f999f">' + (a.limit < 0 ? '可重复选择' : '每局最多' + a.limit + '次') + ' · #' + id + '</small></div><div><button data-up style="padding:3px 6px">↑</button><button data-down style="padding:3px 6px">↓</button></div></div>';
-      }).join('');
-      host.scrollTop = scroll;
+    let skillTab = 'all', dragSkillId = 0;
+    function getActiveQueue() {
+      const dis = new Set(cfg.disabled);
+      return cfg.order.filter(id => !dis.has(id));
     }
-    field('[data-skills]').onchange = e => {
-      const row = e.target.closest('[data-skill]'); if (!row) return; const id = Number(row.dataset.skill);
-      if (e.target.matches('[data-enable]')) cfg.disabled = e.target.checked ? cfg.disabled.filter(x => x !== id) : [...new Set(cfg.disabled.concat(id))];
-      else if (e.target.matches('[data-rank]')) { const n = Math.max(0, Math.min(cfg.order.length - 1, Number(e.target.value) - 1)); cfg.order.splice(cfg.order.indexOf(id), 1); cfg.order.splice(n, 0, id); }
+    function setActiveQueue(nextActive) {
+      const allIds = catalog(g).map(a => a.id);
+      const activeSet = new Set(nextActive);
+      const inactive = allIds.filter(id => !activeSet.has(id));
+      cfg.order = [...nextActive, ...inactive];
+      cfg.disabled = inactive;
+    }
+    function insertSkillToQueue(id, beforeId) {
+      id = Number(id); if (!id) return;
+      const q = getActiveQueue().filter(x => x !== id);
+      if (beforeId && beforeId !== id) {
+        const idx = q.indexOf(Number(beforeId));
+        if (idx >= 0) q.splice(idx, 0, id);
+        else q.push(id);
+      } else {
+        q.push(id);
+      }
+      setActiveQueue(q);
       save(); rows();
+    }
+    function removeSkillFromQueue(id) {
+      id = Number(id); if (!id) return;
+      setActiveQueue(getActiveQueue().filter(x => x !== id));
+      save(); rows();
+    }
+    function rows() {
+      const all = catalog(g), map = new Map(all.map(a => [a.id, a]));
+      const activeQueue = getActiveQueue();
+      const activeRank = new Map(activeQueue.map((id, i) => [id, i + 1]));
+
+      // Dynamic Hero Tabs (All, Common, each hero with skills)
+      const heroIds = [...new Set(all.map(a => a.heroId).filter(id => id > 0))].sort((a, b) => a - b);
+      const tabItems = [
+        { key: 'all', label: '全部 (' + all.length + ')' },
+        { key: '0', label: '公共技能 (' + all.filter(a => a.heroId === 0).length + ')' },
+        ...heroIds.map(hid => ({ key: String(hid), label: heroName(g, hid) + ' (' + all.filter(a => a.heroId === hid).length + ')' }))
+      ];
+      field('[data-skill-tabs]').innerHTML = tabItems.map(t =>
+        '<button type="button" data-stab="' + t.key + '" style="font-size:12px;padding:4px 9px;' + (skillTab === t.key ? 'background:#1f6148;border-color:#7ce3be;color:#fff' : 'background:#182b33;border-color:#3a5966;color:#b8d4df') + '">' + esc(t.label) + '</button>'
+      ).join('');
+
+      // Left Pool
+      const poolEl = field('[data-skill-pool]'), pScroll = poolEl.scrollTop;
+      const filtered = all.filter(a => skillTab === 'all' || String(a.heroId) === skillTab);
+      poolEl.innerHTML = filtered.map(a => {
+        const rk = activeRank.get(a.id);
+        const tag = a.heroId ? heroName(g, a.heroId) : '公共';
+        return '<div draggable="true" data-pool-skill="' + a.id + '" style="display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid ' + (rk ? '#2a423b' : '#355461') + ';border-radius:7px;background:' + (rk ? '#111f1c' : '#162933') + ';cursor:grab;opacity:' + (rk ? '.68' : '1') + '">' +
+          '<div style="flex:1;min-width:0"><div style="font-size:13px"><b>' + esc(a.name) + '</b> <small style="color:#8db6c7">[' + esc(tag) + ']</small></div><div style="font-size:11px;color:#93b0bc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="' + esc(a.desc) + '">' + esc(a.desc) + '</div></div>' +
+          (rk ? '<span style="font-size:11px;color:#7ce3be;white-space:nowrap">#' + rk + '</span>' : '<button type="button" data-add-skill="' + a.id + '" style="padding:2px 8px;font-size:12px;background:#1f6148;border-color:#7ce3be">+</button>') +
+        '</div>';
+      }).join('') || '<div style="color:#7895a3;font-size:12px;padding:12px;text-align:center">该分类下暂无技能</div>';
+      poolEl.scrollTop = pScroll;
+
+      // Right Final Priority Queue
+      const host = field('[data-skills]'), qScroll = host.scrollTop;
+      field('[data-queue-count]').textContent = String(activeQueue.length);
+      host.innerHTML = activeQueue.map((id, i) => {
+        const a = map.get(id); if (!a) return '';
+        const tag = a.heroId ? heroName(g, a.heroId) : '公共';
+        return '<div draggable="true" data-skill="' + id + '" style="display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #3c6958;border-radius:7px;background:#152c25;cursor:grab">' +
+          '<span style="min-width:24px;font-weight:bold;color:#ffe0a1;font-size:12px">#' + (i + 1) + '</span>' +
+          '<div style="flex:1;min-width:0"><div style="font-size:13px"><b>' + esc(a.name) + '</b> <small style="color:#8cccb5">[' + esc(tag) + ']</small></div><div style="font-size:11px;color:#9bbdb1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="' + esc(a.desc) + '">' + esc(a.desc) + '</div></div>' +
+          '<button type="button" data-top-skill="' + id + '" title="移到最前" style="padding:2px 6px;font-size:11px">顶</button>' +
+          '<button type="button" data-del-skill="' + id + '" title="移出队列" style="padding:2px 6px;font-size:11px;background:#5e2b31;border-color:#b86a73">×</button>' +
+        '</div>';
+      }).join('') || '<div style="color:#7da697;font-size:12px;padding:24px 8px;text-align:center">请从左侧拖动技能到这里，或点「+」按顺序加入</div>';
+      host.scrollTop = qScroll;
+    }
+
+    field('[data-skill-tabs]').onclick = e => {
+      const b = e.target.closest('[data-stab]'); if (!b) return;
+      skillTab = b.dataset.stab; rows();
     };
-    field('[data-skills]').onclick = e => {
-      if (!e.target.matches('[data-up],[data-down]')) return;
-      const id = Number(e.target.closest('[data-skill]').dataset.skill), i = cfg.order.indexOf(id), j = i + (e.target.matches('[data-up]') ? -1 : 1);
-      if (j >= 0 && j < cfg.order.length) { [cfg.order[i], cfg.order[j]] = [cfg.order[j], cfg.order[i]]; save(); rows(); }
+    field('[data-skill-pool]').onclick = e => {
+      const b = e.target.closest('[data-add-skill]'); if (!b) return;
+      insertSkillToQueue(Number(b.dataset.addSkill), 0);
     };
-    field('[data-filter]').onchange = rows;
+    field('[data-skill-pool]').ondragstart = e => {
+      const card = e.target.closest('[data-pool-skill]'); if (!card) return;
+      dragSkillId = Number(card.dataset.poolSkill);
+      if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'copyMove'; e.dataTransfer.setData('text/plain', String(dragSkillId)); }
+    };
+
+    const dropZone = field('[data-skill-dropzone]');
+    const queueEl = field('[data-skills]');
+    queueEl.ondragstart = e => {
+      const card = e.target.closest('[data-skill]'); if (!card) return;
+      dragSkillId = Number(card.dataset.skill);
+      if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(dragSkillId)); }
+    };
+    function clearDropStyles() {
+      dropZone.classList.remove('yd-drag-over');
+      queueEl.querySelectorAll('.yd-drop-before').forEach(el => el.classList.remove('yd-drop-before'));
+    }
+    dropZone.ondragover = e => {
+      e.preventDefault();
+      dropZone.classList.add('yd-drag-over');
+      queueEl.querySelectorAll('.yd-drop-before').forEach(el => el.classList.remove('yd-drop-before'));
+      const overCard = e.target.closest('[data-skill]');
+      if (overCard) overCard.classList.add('yd-drop-before');
+    };
+    dropZone.ondragleave = e => {
+      if (!dropZone.contains(e.relatedTarget)) clearDropStyles();
+    };
+    dropZone.ondrop = e => {
+      e.preventDefault();
+      const id = dragSkillId || Number(e.dataTransfer && e.dataTransfer.getData('text/plain'));
+      const overCard = e.target.closest('[data-skill]');
+      const beforeId = overCard ? Number(overCard.dataset.skill) : 0;
+      clearDropStyles();
+      dragSkillId = 0;
+      if (id) insertSkillToQueue(id, beforeId);
+    };
+    queueEl.onclick = e => {
+      const del = e.target.closest('[data-del-skill]');
+      if (del) { removeSkillFromQueue(Number(del.dataset.delSkill)); return; }
+      const top = e.target.closest('[data-top-skill]');
+      if (top) {
+        const id = Number(top.dataset.topSkill), q = getActiveQueue().filter(x => x !== id);
+        q.unshift(id); setActiveQueue(q); save(); rows();
+      }
+    };
+    field('[data-queue-clear]').onclick = () => { setActiveQueue([]); save(); rows(); log('已清空技能优先级队列，请从左侧按顺序拖入'); };
+    field('[data-queue-reset]').onclick = () => { cfg.order = DEFAULT_ORDER.slice(); cfg.disabled = []; save(); rows(); log('已恢复为默认35项技能优先级排序'); };
     field('[data-save]').onclick = () => { read(); save(); };
     field('[data-reset-order]').onclick = () => { cfg.order = DEFAULT_ORDER.slice(); cfg.disabled = []; save(); rows(); log('已恢复为默认35项技能优先级排序'); };
 
@@ -1273,7 +1396,7 @@
   if (!w.__YD_BULWARK_CONSOLE_HOST__) w.document.body.appendChild(button);
 
   w.YDBulwark = {
-    version: 'console-v13-houyi-nezha',
+    version: 'console-v14-drag-skills',
     openPanel, stop,
     dispose() { stop('脚本已更新'); button.remove(); if (state.panel) state.panel.remove(); state.panel = null; },
     getConfig() { return JSON.parse(JSON.stringify(cfg)); },
