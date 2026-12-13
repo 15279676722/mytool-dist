@@ -26,7 +26,6 @@
     autoSkill: true,
     autoFire: true,
     autoLayout: true,
-    autoElixir: true,
     autoRevive: true,
     refreshPerRound: 30,
     openingTargets: [],
@@ -70,7 +69,6 @@
     c.autoSkill = c.autoSkill !== false;
     c.autoFire = !!c.autoFire;
     c.autoLayout = c.autoLayout !== false;
-    c.autoElixir = c.autoElixir !== false;
     c.autoRevive = c.autoRevive !== false;
     c.openingContinue = !!c.openingContinue;
     c.blueprint = normalizeBlueprint(c.blueprint);
@@ -163,55 +161,113 @@
     const covered = blueprintCoveredCells(g, blueprint);
     return !cells.some(p => covered.has(uidPos(p.row, p.col)));
   }
-  function buildDefaultBlueprint(g, withSupports) {
+  function buildDefaultBlueprint(g, withWukong = true) {
     const base = (g && g.Config && g.Config.BulwarkBaseConfig) || { maxRow: 7, maxCol: 5 };
     const maxRow = Number(base.maxRow) || 7, maxCol = Number(base.maxCol) || 5;
     const bp = [];
-    const tryAdd = id => {
+    if (withWukong) {
+      // 优先匹配截图站位：孙悟空占 D2(1,3), E2(1,4), E3(2,4)
+      const targetCells = new Set([uidPos(1, 3), uidPos(1, 4), uidPos(2, 4)]);
+      let best = null;
       for (let r = 0; r < maxRow; r++) {
         for (let c = 0; c < maxCol; c++) {
-          if (canPlaceBlueprintItem(g, bp, id, r, c)) { bp.push({ id, row: r, col: c }); return true; }
+          if (!canPlaceBlueprintItem(g, bp, 1002, r, c)) continue;
+          const cells = footprint(g, { id: 1002, level: 1 }, r, c);
+          const overlap = cells.filter(pt => targetCells.has(uidPos(pt.row, pt.col))).length;
+          const dist = Math.abs(r - 1) + Math.abs(c - 3);
+          if (!best || overlap > best.overlap || (overlap === best.overlap && dist < best.dist)) {
+            best = { id: 1002, row: r, col: c, overlap, dist };
+          }
         }
       }
-      return false;
-    };
-    if (withSupports) { tryAdd(1002); tryAdd(1005); }
-    while (tryAdd(1001)) {}
+      if (best) bp.push({ id: 1002, row: best.row, col: best.col });
+    }
+    // 其余 32 格全铺后羿 (1001)
+    for (let r = 0; r < maxRow; r++) {
+      for (let c = 0; c < maxCol; c++) {
+        if (canPlaceBlueprintItem(g, bp, 1001, r, c)) bp.push({ id: 1001, row: r, col: c });
+      }
+    }
     return bp;
+  }
+  function effectiveBlueprint(g, c) {
+    if (c && Array.isArray(c.blueprint) && c.blueprint.length) return c.blueprint;
+    return buildDefaultBlueprint(g, true);
   }
   function blueprintHeroIds(c) {
     if (c && Array.isArray(c.blueprint) && c.blueprint.length) {
       return [...new Set(c.blueprint.map(s => Number(s.id)).filter(n => n > 0))];
     }
-    return [1001, 1002, 1005];
+    return [1001, 1002];
+  }
+  function maxHeroLevel(g, heroId) {
+    const levels = Object.keys((g && g.Config && g.Config.BulwarkHeroConfig || {})[heroId] || { 6: 1 }).map(Number).filter(n => n > 0);
+    return levels.length ? Math.max(...levels) : 6;
+  }
+  function count2x2Blocks(unlocked, maxRow, maxCol) {
+    let n = 0;
+    for (let r = 0; r < maxRow - 1; r++) {
+      for (let c = 0; c < maxCol - 1; c++) {
+        if (unlocked.has(uidPos(r, c)) && unlocked.has(uidPos(r + 1, c)) && unlocked.has(uidPos(r, c + 1)) && unlocked.has(uidPos(r + 1, c + 1))) n++;
+      }
+    }
+    return n;
   }
 
   function placements(g, h, b, expand, preferCells) {
-    const options = [], base = b.base, centerR = (base.maxRow - 1) / 2, centerC = (base.maxCol - 1) / 2;
-    for (let row = 0; row < base.maxRow; row++) for (let col = 0; col < base.maxCol; col++) {
+    const options = [], base = b.base, maxRow = Number(base.maxRow) || 7, maxCol = Number(base.maxCol) || 5;
+    const centerR = (maxRow - 1) / 2, centerC = (maxCol - 1) / 2;
+    const base2x2 = expand ? count2x2Blocks(b.unlocked, maxRow, maxCol) : 0;
+    for (let row = 0; row < maxRow; row++) for (let col = 0; col < maxCol; col++) {
       const cells = footprint(g, h, row, col);
-      if (!cells.length || cells.some(p => p.row < 0 || p.col < 0 || p.row >= base.maxRow || p.col >= base.maxCol)) continue;
+      if (!cells.length || cells.some(p => p.row < 0 || p.col < 0 || p.row >= maxRow || p.col >= maxCol)) continue;
       if (expand) {
         if (cells.some(p => b.unlocked.has(uidPos(p.row, p.col)))) continue;
         if (!cells.some(p => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([r, c]) => b.unlocked.has(uidPos(p.row + r, p.col + c))))) continue;
       } else if (cells.some(p => !b.unlocked.has(uidPos(p.row, p.col)) || b.occupied.has(uidPos(p.row, p.col)))) continue;
+      let gain2x2 = 0;
+      if (expand) {
+        const nextSet = new Set(b.unlocked);
+        cells.forEach(p => nextSet.add(uidPos(p.row, p.col)));
+        gain2x2 = count2x2Blocks(nextSet, maxRow, maxCol) - base2x2;
+      }
       const hitPref = preferCells ? cells.filter(p => preferCells.has(uidPos(p.row, p.col))).length : 0;
       const distance = cells.reduce((n, p) => n + Math.abs(p.row - centerR) + Math.abs(p.col - centerC), 0) / cells.length;
-      options.push({ row, col, pos: uidPos(row, col), distance, hitPref });
+      options.push({ row, col, pos: uidPos(row, col), distance, hitPref, gain2x2 });
     }
-    return options.sort((a, b) => (b.hitPref - a.hitPref) || (a.distance - b.distance) || (a.row - b.row) || (a.col - b.col));
+    return options.sort((a, b) => (b.gain2x2 - a.gain2x2) || (b.hitPref - a.hitPref) || (a.distance - b.distance) || (a.row - b.row) || (a.col - b.col));
+  }
+
+  function isNezhaWorkerNeeded(g, m, c) {
+    const b = board(g, m), bp = effectiveBlueprint(g, c);
+    const deployedNezha = b.deployed.filter(h => Number(h.id) === 1003);
+    const nezha6 = deployedNezha.filter(h => Number(h.level) >= 6).length;
+    if (nezha6 >= 4) return false;
+    // 如果场上已经全部是蓝图目标神灵且全员满格，不再需要哪吒打工
+    const targetCount = bp.length;
+    const wantedSet = new Set(blueprintHeroIds(c));
+    const deployedWanted = b.deployed.filter(h => wantedSet.has(Number(h.id)));
+    if (deployedWanted.length >= targetCount) return false;
+    return true;
   }
 
   function findElixirCandidate(g, m, c) {
-    if (!c.autoElixir) return null;
+    // 丹药始终自动升至4级（丹药仅对 <4 级有效）
     const b = board(g, m), wanted = new Set(blueprintHeroIds(c));
-    // Prefer upgrading deployed wanted heroes (< lv4) first, then bench wanted heroes (< lv4)
-    const deployedLow = b.deployed
-      .filter(h => wanted.has(Number(h.id)) && Number(h.level) < 4)
+    const needNezha = isNezhaWorkerNeeded(g, m, c);
+    const wukong6 = b.deployed.some(h => Number(h.id) === 1002 && Number(h.level) >= 6);
+    const canUpgrade = h => {
+      const id = Number(h.id), lv = Number(h.level);
+      if (lv >= 4 || id <= 0) return false;
+      if (id === 1002 && wukong6) return false;
+      if (wanted.has(id)) return true;
+      if (id === 1003 && needNezha) return true;
+      return false;
+    };
+    const deployedLow = b.deployed.filter(canUpgrade)
       .sort((a, b) => Number(a.id !== 1001) - Number(b.id !== 1001) || Number(b.level) - Number(a.level));
     if (deployedLow.length) return deployedLow[0];
-    const benchLow = b.heroes
-      .filter(h => h.pos < 0 && wanted.has(Number(h.id)) && Number(h.level) < 4)
+    const benchLow = b.heroes.filter(h => h.pos < 0 && canUpgrade(h))
       .sort((a, b) => Number(a.id !== 1001) - Number(b.id !== 1001) || Number(b.level) - Number(a.level));
     if (benchLow.length) return benchLow[0];
     return null;
@@ -226,13 +282,14 @@
 
   function planReady(g, m, c, view) {
     const b = board(g, m), bench = b.heroes.filter(h => h.pos < 0), refreshBench = b.heroes.filter(h => h.pos === -1);
-    const bp = Array.isArray(c.blueprint) ? c.blueprint : [];
-    const hasBlueprint = bp.length > 0;
-    const wanted = blueprintHeroIds(c);
+    const bp = effectiveBlueprint(g, c);
+    const wanted = blueprintHeroIds(c), wantedSet = new Set(wanted);
     const freeStaging = getFreeStagingSlots(m, view);
-    const bpCells = hasBlueprint ? new Set(blueprintCoveredCells(g, bp).keys()) : null;
+    const bpCells = new Set(blueprintCoveredCells(g, bp).keys());
+    const wukongSlot = bp.find(s => s.id === 1002);
+    const wukongCells = wukongSlot ? new Set(footprint(g, { id: 1002, level: 1 }, wukongSlot.row, wukongSlot.col).map(pt => uidPos(pt.row, pt.col))) : new Set();
 
-    // 1. 优先用空地块扩格（有蓝图时优先解锁蓝图覆盖的格子）
+    // 1. 优先用空地块扩格（优先凑 2x2 完整方块以方便前期放哪吒）
     for (const h of bench.filter(h => Number(h.id) === 0)) {
       for (const p of placements(g, h, b, true, bpCells)) {
         const key = 'expand:' + h.uid + ':' + p.pos;
@@ -240,98 +297,157 @@
       }
     }
 
-    // 2. 有可视化蓝图时：严格按蓝图槽位布局
-    if (hasBlueprint) {
-      const slotStates = bp.map((slot, idx) => {
-        const pos = uidPos(slot.row, slot.col);
-        const cells = footprint(g, { id: slot.id, level: 1 }, slot.row, slot.col);
-        const unlocked = cells.every(p => b.unlocked.has(uidPos(p.row, p.col)));
-        const exact = b.deployed.find(h => Number(h.id) === slot.id && Number(h.pos) === pos);
-        return { slot, idx, pos, cells, unlocked, exact };
-      });
-      const exactUids = new Set(slotStates.filter(s => s.exact).map(s => s.exact.uid));
-
-      // 2a. 把已解锁但空缺的蓝图槽位填上（优先从备战区找，或从场上非精确位挪过来）
-      for (const st of slotStates) {
-        if (st.exact || !st.unlocked) continue;
-        const slotCellSet = new Set(st.cells.map(p => uidPos(p.row, p.col)));
-        // 找是否有挡在这个槽位上的非精确位神灵（比如开局留下的巨灵神/哪吒或错位卡）
-        const blockers = b.deployed.filter(h => {
-          if (exactUids.has(h.uid)) return false;
-          const dp = decode(h.pos);
-          return footprint(g, h, dp.row, dp.col).some(pt => slotCellSet.has(uidPos(pt.row, pt.col)));
-        });
-        const candidate = bench.filter(h => Number(h.id) === st.slot.id).sort((a, b) => Number(b.level) - Number(a.level))[0]
-          || b.deployed.filter(h => !exactUids.has(h.uid) && Number(h.id) === st.slot.id && !blockers.includes(h)).sort((a, b) => Number(b.level) - Number(a.level))[0];
-        if (!candidate) continue;
-        if (blockers.length) {
-          const rm = blockers[0];
-          const destPos = wanted.includes(Number(rm.id)) && freeStaging > 0 ? -2 : -1;
-          const key = 'clear:' + rm.uid + ':' + destPos;
-          if (!state.rejected.has(key)) return { kind: '撤下腾位', method: 'sendHeroChangePosRequest', args: [[rm.uid], [destPos]], tag: 14704, key, hero: rm };
-          continue;
+    // 2. 孙悟空 (1002) 处理：1个升到6级并站蓝图位 (默认 D2/E2/E3)
+    const deployedWukong = b.deployed.filter(h => Number(h.id) === 1002);
+    const benchWukong = bench.filter(h => Number(h.id) === 1002).sort((a, b) => Number(b.level) - Number(a.level));
+    if (wantedSet.has(1002)) {
+      // 2a. 悟空 4->5->6 合成
+      for (const bw of benchWukong) {
+        const lv = Number(bw.level);
+        if (lv < 4 || lv >= maxHeroLevel(g, 1002)) continue;
+        const tw = deployedWukong.find(t => Number(t.level) === lv);
+        if (tw) return { kind: '悟空合成', method: 'sendHeroCompRequest', args: [tw.uid, bw.uid], tag: 14705, key: 'wk_merge:' + bw.uid };
+      }
+      if (deployedWukong.length > 1) {
+        for (const w1 of deployedWukong) {
+          const w2 = deployedWukong.find(t => t.uid !== w1.uid && Number(t.level) === Number(w1.level) && Number(w1.level) < maxHeroLevel(g, 1002));
+          if (w2) return { kind: '悟空合成', method: 'sendHeroCompRequest', args: [w1.uid, w2.uid], tag: 14705, key: 'wk_dmerge:' + w2.uid };
         }
-        const key = 'bp_place:' + candidate.uid + ':' + st.pos;
-        if (!state.rejected.has(key)) return { kind: '按蓝图上阵', method: 'sendHeroChangePosRequest', args: [[candidate.uid], [st.pos]], tag: 14704, key, hero: candidate, target: { row: st.slot.row, col: st.slot.col, pos: st.pos } };
       }
-
-      // 2b. 若备战区有蓝图需要的神灵，但精确槽位还没解锁，先找任意空位放上阵（防止刷新刷掉）
-      const needCounts = new Map();
-      bp.forEach(s => needCounts.set(s.id, (needCounts.get(s.id) || 0) + 1));
-      const deployedCounts = new Map();
-      b.deployed.forEach(h => deployedCounts.set(Number(h.id), (deployedCounts.get(Number(h.id)) || 0) + 1));
-      for (const h of bench.filter(h => (needCounts.get(Number(h.id)) || 0) > (deployedCounts.get(Number(h.id)) || 0)).sort((a, b) => Number(b.level) - Number(a.level))) {
-        const p = placements(g, h, b, false)[0];
-        if (p) return { kind: '临时上阵', method: 'sendHeroChangePosRequest', args: [[h.uid], [p.pos]], tag: 14704, key: 'tmp:' + h.uid + ':' + p.pos, hero: h, target: p };
-        // 棋盘满了但有非目标过渡卡（如开局巨灵神/哪吒）→ 撤掉非目标卡腾位
-        const trash = b.deployed.find(d => !wanted.includes(Number(d.id)) && !state.rejected.has('trash:' + d.uid));
-        if (trash) return { kind: '撤下过渡卡', method: 'sendHeroChangePosRequest', args: [[trash.uid], [-1]], tag: 14704, key: 'trash:' + trash.uid, hero: trash };
+      // 2b. 场上还没悟空且备战区有悟空 -> 优先放蓝图精确位
+      if (!deployedWukong.length && benchWukong.length) {
+        const wk = benchWukong[0];
+        if (wukongSlot) {
+          const wkPos = uidPos(wukongSlot.row, wukongSlot.col);
+          const wkFoot = footprint(g, wk, wukongSlot.row, wukongSlot.col);
+          if (wkFoot.every(pt => b.unlocked.has(uidPos(pt.row, pt.col)))) {
+            const blockers = b.deployed.filter(h => {
+              const dp = decode(h.pos);
+              return footprint(g, h, dp.row, dp.col).some(pt => wukongCells.has(uidPos(pt.row, pt.col)));
+            });
+            if (!blockers.length) {
+              const key = 'wk_place:' + wk.uid + ':' + wkPos;
+              if (!state.rejected.has(key)) return { kind: '悟空上阵', method: 'sendHeroChangePosRequest', args: [[wk.uid], [wkPos]], tag: 14704, key, hero: wk, target: { row: wukongSlot.row, col: wukongSlot.col, pos: wkPos } };
+            } else {
+              const rm = blockers[0];
+              // 尽量把挡路的卡挪到其他空位或暂存/撤下
+              const alt = placements(g, rm, b, false).find(p => !footprint(g, rm, p.row, p.col).some(pt => wukongCells.has(uidPos(pt.row, pt.col))));
+              if (alt) return { kind: '挪位给悟空', method: 'sendHeroChangePosRequest', args: [[rm.uid], [alt.pos]], tag: 14704, key: 'wk_move:' + rm.uid + ':' + alt.pos, hero: rm, target: alt };
+              const dest = freeStaging > 0 && Number(rm.id) === 1001 ? -2 : -1;
+              const key = 'wk_clear:' + rm.uid + ':' + dest;
+              if (!state.rejected.has(key)) return { kind: '撤位给悟空', method: 'sendHeroChangePosRequest', args: [[rm.uid], [dest]], tag: 14704, key, hero: rm };
+            }
+          }
+        }
+        const anyPos = placements(g, wk, b, false)[0];
+        if (anyPos) return { kind: '悟空临时上阵', method: 'sendHeroChangePosRequest', args: [[wk.uid], [anyPos.pos]], tag: 14704, key: 'wk_tmp:' + wk.uid + ':' + anyPos.pos, hero: wk, target: anyPos };
       }
-
-      // 2c. 蓝图位置已放满时，若备战区有多余同级同名（≥4级或未开丹药）可与场上合成突破更高星
-      for (const h of bench.filter(h => wanted.includes(Number(h.id)))) {
-        const lv = Number(h.level);
-        if (c.autoElixir && lv < 4) continue;
-        const maxLv = Math.max(...Object.keys((g.Config.BulwarkHeroConfig || {})[h.id] || { 1: 1 }).map(Number));
-        const target = b.deployed.find(t => Number(t.id) === Number(h.id) && Number(t.level) === lv && lv < maxLv);
-        if (target) return { kind: '合成', method: 'sendHeroCompRequest', args: [target.uid, h.uid], tag: 14705, key: 'merge:' + h.uid };
-      }
-
-      // 2d. 刷新区仍放不下的蓝图目标卡，暂存区有空位先存起来
-      if (freeStaging > 0) {
-        const keep = refreshBench.find(h => wanted.includes(Number(h.id)) && !state.rejected.has('stage:' + h.uid));
-        if (keep) return { kind: '放入暂存区', method: 'sendHeroChangePosRequest', args: [[keep.uid], [-2]], tag: 14704, key: 'stage:' + keep.uid, hero: keep };
-      }
-      return null;
     }
 
-    // 3. 无蓝图时的默认策略：保留后羿（全部）+ 最多1孙悟空 + 最多1雷震子
-    // 3a. 备战区目标神灵优先上阵到空位（4级以下后面会自动吃丹药升4级）
-    const available = bench.filter(h => wanted.includes(Number(h.id)) && (Number(h.id) === 1001 || !b.deployed.some(d => Number(d.id) === Number(h.id))));
-    available.sort((a, b) => Number(b.id !== 1001) - Number(a.id !== 1001) || Number(b.level) - Number(a.level));
-    for (const h of available) {
-      const p = placements(g, h, b, false)[0];
-      if (p) return { kind: '上阵', method: 'sendHeroChangePosRequest', args: [[h.uid], [p.pos]], tag: 14704, key: 'place:' + h.uid + ':' + p.pos, hero: h, target: p };
-      // 若棋盘放不下但场上有开局遗留的非目标过渡卡（如巨灵神/哪吒），撤掉腾位
-      const trash = b.deployed.find(d => !wanted.includes(Number(d.id)) && !state.rejected.has('trash:' + d.uid));
-      if (trash) return { kind: '撤下过渡卡', method: 'sendHeroChangePosRequest', args: [[trash.uid], [-1]], tag: 14704, key: 'trash:' + trash.uid, hero: trash };
+    // 3. 前期哪吒 (1003, 2x2) 打工逻辑：积极合 4->5->6，最多上阵 4 个 6 级哪吒
+    const needNezha = isNezhaWorkerNeeded(g, m, c);
+    const deployedNezha = b.deployed.filter(h => Number(h.id) === 1003);
+    const benchNezha = bench.filter(h => Number(h.id) === 1003).sort((a, b) => Number(b.level) - Number(a.level));
+    if (needNezha) {
+      const nzMax = maxHeroLevel(g, 1003);
+      // 3a. 备战哪吒与场上同级哪吒合成 (4->5->6)
+      for (const bn of benchNezha) {
+        const lv = Number(bn.level);
+        if (lv < 4 || lv >= nzMax) continue;
+        const tn = deployedNezha.find(t => Number(t.level) === lv);
+        if (tn) return { kind: '哪吒合成', method: 'sendHeroCompRequest', args: [tn.uid, bn.uid], tag: 14705, key: 'nz_merge:' + bn.uid };
+      }
+      // 3b. 场上两个同级 <6 哪吒直接合成升级并腾出 2x2 空位
+      for (const n1 of deployedNezha) {
+        const lv = Number(n1.level);
+        if (lv < 4 || lv >= nzMax) continue;
+        const n2 = deployedNezha.find(t => t.uid !== n1.uid && Number(t.level) === lv);
+        if (n2) return { kind: '哪吒合成', method: 'sendHeroCompRequest', args: [n1.uid, n2.uid], tag: 14705, key: 'nz_dmerge:' + n2.uid };
+      }
+      // 3c. 备战区两个同级哪吒合成
+      for (const b1 of benchNezha) {
+        const lv = Number(b1.level);
+        if (lv < 4 || lv >= nzMax) continue;
+        const b2 = benchNezha.find(t => t.uid !== b1.uid && Number(t.level) === lv);
+        if (b2) return { kind: '哪吒合成', method: 'sendHeroCompRequest', args: [b1.uid, b2.uid], tag: 14705, key: 'nz_bmerge:' + b2.uid };
+      }
+      // 3d. 上阵打工哪吒（最多 4 个，优先避开悟空蓝图格）
+      if (deployedNezha.length < 4 && benchNezha.length) {
+        const nz = benchNezha[0];
+        const opts = placements(g, nz, b, false);
+        const pick = opts.find(p => !footprint(g, nz, p.row, p.col).some(pt => wukongCells.has(uidPos(pt.row, pt.col)))) || opts[0];
+        if (pick) return { kind: '哪吒打工上阵', method: 'sendHeroChangePosRequest', args: [[nz.uid], [pick.pos]], tag: 14704, key: 'nz_place:' + nz.uid + ':' + pick.pos, hero: nz, target: pick };
+        // 若棋盘有2x2解锁区域但被单个非哪吒卡(如1格后羿或开局巨灵神)挡了一角，且该卡可挪到别处空位 -> 先挪走腾出2x2
+        const maxRow = Number(b.base.maxRow) || 7, maxCol = Number(b.base.maxCol) || 5;
+        for (let r = 0; r < maxRow; r++) {
+          for (let col = 0; col < maxCol; col++) {
+            const foot = footprint(g, nz, r, col);
+            if (!foot.length || foot.some(pt => pt.row < 0 || pt.col < 0 || pt.row >= maxRow || pt.col >= maxCol || !b.unlocked.has(uidPos(pt.row, pt.col)))) continue;
+            if (foot.some(pt => wukongCells.has(uidPos(pt.row, pt.col)))) continue;
+            const footSet = new Set(foot.map(pt => uidPos(pt.row, pt.col)));
+            const blockers = b.deployed.filter(d => {
+              const dp = decode(d.pos);
+              return footprint(g, d, dp.row, dp.col).some(pt => footSet.has(uidPos(pt.row, pt.col)));
+            });
+            if (blockers.length === 1 && Number(blockers[0].id) !== 1003 && Number(blockers[0].id) !== 1002) {
+              const blk = blockers[0];
+              const alt = placements(g, blk, b, false).find(p => !footprint(g, blk, p.row, p.col).some(pt => footSet.has(uidPos(pt.row, pt.col)) || wukongCells.has(uidPos(pt.row, pt.col))));
+              if (alt) {
+                const key = 'nz_shift:' + blk.uid + ':' + alt.pos;
+                if (!state.rejected.has(key)) return { kind: '挪位腾2×2给哪吒', method: 'sendHeroChangePosRequest', args: [[blk.uid], [alt.pos]], tag: 14704, key, hero: blk, target: alt };
+              }
+            }
+          }
+        }
+      }
     }
-    // 3b. 同名同级合成（未开丹药或已达4级以上时合成）
-    for (const h of bench.filter(h => wanted.includes(Number(h.id)))) {
-      if (c.autoElixir && Number(h.level) < 4) continue;
-      const maxLv = Math.max(...Object.keys((g.Config.BulwarkHeroConfig || {})[h.id] || { 1: 1 }).map(Number));
-      const target = b.deployed.find(t => Number(t.id) === Number(h.id) && Number(t.level) === Number(h.level) && Number(t.level) < maxLv);
-      if (target) return { kind: '合成', method: 'sendHeroCompRequest', args: [target.uid, h.uid], tag: 14705, key: 'merge:' + h.uid };
+
+    // 4. 后羿 (1001) 与其他蓝图神灵逻辑：
+    //    核心规则：后羿有空位就直接上阵不合成；场上没空位了才把 2个4级合5级 -> 2个5级合6级；还放不下就逐个撤下打工哪吒腾出4格！
+    const targetBench = bench.filter(h => wantedSet.has(Number(h.id)) && Number(h.id) !== 1002)
+      .sort((a, b) => Number(a.id !== 1001) - Number(b.id !== 1001) || Number(b.level) - Number(a.level));
+
+    if (targetBench.length) {
+      const h = targetBench[0], hid = Number(h.id);
+      const slotList = bp.filter(s => s.id === hid);
+      const slotPosSet = new Set(slotList.map(s => uidPos(s.row, s.col)));
+      // 4a. 优先直接放到蓝图空位（有空位就不合成！）
+      const allPos = placements(g, h, b, false, slotPosSet);
+      const safePos = allPos.find(p => !footprint(g, h, p.row, p.col).some(pt => wukongCells.has(uidPos(pt.row, pt.col)))) || allPos[0];
+      if (safePos) {
+        return { kind: '上阵', method: 'sendHeroChangePosRequest', args: [[h.uid], [safePos.pos]], tag: 14704, key: 'place:' + h.uid + ':' + safePos.pos, hero: h, target: safePos };
+      }
+
+      // 4b. 场上放不下新后羿了 -> 先撤掉既非蓝图也非哪吒的开局杂卡（如巨灵神）
+      const junk = b.deployed.find(d => !wantedSet.has(Number(d.id)) && Number(d.id) !== 1003 && !state.rejected.has('trash:' + d.uid));
+      if (junk) return { kind: '撤下过渡卡', method: 'sendHeroChangePosRequest', args: [[junk.uid], [-1]], tag: 14704, key: 'trash:' + junk.uid, hero: junk };
+
+      // 4c. 场上没空位了 -> 触发合成（先 4+4->5，再 5+5->6）
+      const hMax = maxHeroLevel(g, hid);
+      const sameDeployed = b.deployed.filter(d => Number(d.id) === hid);
+      // 优先把备战区的新卡和场上同级合并（例如新4级 + 场上4级 -> 5级）
+      if (Number(h.level) >= 4 && Number(h.level) < hMax) {
+        const matchDep = sameDeployed.find(d => Number(d.level) === Number(h.level));
+        if (matchDep) return { kind: '满格合成', method: 'sendHeroCompRequest', args: [matchDep.uid, h.uid], tag: 14705, key: 'full_merge:' + h.uid };
+      }
+      // 否则把场上两张同级合并腾出空位（优先 4+4->5，再 5+5->6）
+      for (const lv of [4, 5]) {
+        if (lv >= hMax) continue;
+        const pair = sameDeployed.filter(d => Number(d.level) === lv);
+        if (pair.length >= 2) return { kind: '满格合成腾位', method: 'sendHeroCompRequest', args: [pair[0].uid, pair[1].uid], tag: 14705, key: 'board_merge:' + pair[1].uid };
+      }
+
+      // 4d. 场上已满且无法再合出空位 -> 撤掉 1 个打工哪吒（等级最低优先），立刻腾出 4 个格子换上后羿！
+      if (deployedNezha.length) {
+        const dropNz = deployedNezha.slice().sort((a, b) => Number(a.level) - Number(b.level))
+          .find(nz => !state.rejected.has('replace_nz:' + nz.uid));
+        if (dropNz) return { kind: '替换打工哪吒', method: 'sendHeroChangePosRequest', args: [[dropNz.uid], [-1]], tag: 14704, key: 'replace_nz:' + dropNz.uid, hero: dropNz };
+      }
     }
-    for (const h of bench.filter(h => wanted.includes(Number(h.id)))) {
-      if (c.autoElixir && Number(h.level) < 4) continue;
-      const maxLv = Math.max(...Object.keys((g.Config.BulwarkHeroConfig || {})[h.id] || { 1: 1 }).map(Number));
-      const other = bench.find(t => t.uid !== h.uid && Number(t.id) === Number(h.id) && Number(t.level) === Number(h.level));
-      if (other && Number(h.level) < maxLv) return { kind: '合成', method: 'sendHeroCompRequest', args: [h.uid, other.uid], tag: 14705, key: 'merge:' + other.uid };
-    }
-    // 3c. 刷新区放不下的目标卡放入暂存区
+
+    // 5. 后期收尾：即使备战区暂时没后羿，若棋盘已全解锁且场上已满、还有4/5级同级后羿可合出空位，或暂存区有空位保存有用卡
     if (freeStaging > 0) {
-      const keep = refreshBench.find(h => wanted.includes(Number(h.id)) && !state.rejected.has('stage:' + h.uid));
+      const keep = refreshBench.find(h => (wantedSet.has(Number(h.id)) || (needNezha && Number(h.id) === 1003)) && !state.rejected.has('stage:' + h.uid));
       if (keep) return { kind: '放入暂存区', method: 'sendHeroChangePosRequest', args: [[keep.uid], [-2]], tag: 14704, key: 'stage:' + keep.uid, hero: keep };
     }
     return null;
@@ -689,20 +805,20 @@
   }
 
   function needsMoreRefresh(g, m, c) {
-    const b = board(g, m), base = b.base;
+    const b = board(g, m), base = b.base, bp = effectiveBlueprint(g, c);
     if (b.unlocked.size < Number(base.maxRow) * Number(base.maxCol)) return true;
-    const bp = Array.isArray(c.blueprint) ? c.blueprint : [];
-    if (bp.length) {
-      // 检查蓝图每个槽位是否都已放置目标神灵且达到 >=4 级
-      for (const slot of bp) {
-        const h = b.deployed.find(d => Number(d.id) === slot.id && Number(d.pos) === uidPos(slot.row, slot.col));
-        if (!h || Number(h.level) < 4) return true;
-      }
-      return false;
+    // 只要还有打工哪吒未替换完，继续刷新找后羿
+    if (b.deployed.some(h => Number(h.id) === 1003)) return true;
+    const wantedSet = new Set(blueprintHeroIds(c));
+    if (b.deployed.some(h => !wantedSet.has(Number(h.id)))) return true;
+    // 检查蓝图数量与等级是否全部满 6 级
+    const needCounts = new Map();
+    bp.forEach(s => needCounts.set(s.id, (needCounts.get(s.id) || 0) + 1));
+    for (const [id, need] of needCounts.entries()) {
+      const maxLv = Math.min(6, maxHeroLevel(g, id));
+      const okCnt = b.deployed.filter(h => Number(h.id) === id && Number(h.level) >= maxLv).length;
+      if (okCnt < need) return true;
     }
-    if (b.occupied.size < b.unlocked.size) return true;
-    if ([1002, 1005].some(id => !b.deployed.some(h => Number(h.id) === id))) return true;
-    if (b.deployed.some(h => Number(h.level) < 4)) return true;
     return false;
   }
 
@@ -892,7 +1008,6 @@
           '<label><input data-auto-skill type="checkbox"> 自动选技能</label>' +
           '<label><input data-fire type="checkbox"> 全程自动用气（缺气自动买×99，刷开局不用）</label>' +
           '<label><input data-auto-layout type="checkbox"> 自动布阵与开战</label>' +
-          '<label><input data-auto-elixir type="checkbox"> 低于4级丹药直升4级（缺丹自动买）</label>' +
           '<label><input data-auto-revive type="checkbox"> 翻车自动复活续打</label>' +
         '</div>' +
         '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px">' +
@@ -924,8 +1039,8 @@
       '</section>' +
       '<section style="margin-bottom:12px;padding:12px;border:1px solid #59728a;border-radius:10px;background:#162531">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
-          '<b style="color:#9fd8ff">最终阵容格子配置（7×5 棋盘 · 留空则按默认全后羿+悟空+雷震子）</b>' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap"><button data-bp-full>一键全后羿</button><button data-bp-std>1悟空+1雷震子+后羿</button><button data-bp-clear>清空蓝图</button></div>' +
+          '<b style="color:#9fd8ff">最终阵容格子配置（7×5 棋盘 · 默认 32后羿 + 1孙悟空，前期自动哪吒2×2打工过渡）</b>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap"><button data-bp-std>默认 32后羿+悟空</button><button data-bp-full>一键全后羿</button><button data-bp-clear>清空(用默认)</button></div>' +
         '</div>' +
         '<div data-bp-palette style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"></div>' +
         '<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">' +
@@ -952,7 +1067,6 @@
     field('[data-auto-skill]').checked = cfg.autoSkill;
     field('[data-fire]').checked = cfg.autoFire;
     field('[data-auto-layout]').checked = cfg.autoLayout;
-    field('[data-auto-elixir]').checked = cfg.autoElixir;
     field('[data-auto-revive]').checked = cfg.autoRevive;
     field('[data-opening-continue]').checked = cfg.openingContinue;
     field('[data-opening-budget]').value = cfg.openingDiamondLimit;
@@ -965,7 +1079,6 @@
       cfg.autoSkill = field('[data-auto-skill]').checked;
       cfg.autoFire = field('[data-fire]').checked;
       cfg.autoLayout = field('[data-auto-layout]').checked;
-      cfg.autoElixir = field('[data-auto-elixir]').checked;
       cfg.autoRevive = field('[data-auto-revive]').checked;
       cfg.openingContinue = field('[data-opening-continue]').checked;
       cfg.openingDiamondLimit = Number(field('[data-opening-budget]').value);
@@ -1006,7 +1119,7 @@
       cfg.blueprint.forEach(s => counts.set(s.id, (counts.get(s.id) || 0) + 1));
       const summary = cfg.blueprint.length
         ? '已配置 ' + cfg.blueprint.length + ' 个位置（占 ' + covered.size + '/' + (maxRow * maxCol) + ' 格）：' + [...counts.entries()].map(([id, n]) => heroName(g, id) + ' ×' + n).join('、')
-        : '当前蓝图为空：推关时将使用默认阵容（1 孙悟空 + 1 雷震子 + 其余全后羿）';
+        : '当前使用默认蓝图：32 后羿 + 1 孙悟空（D2/E2/E3），前期自动用最多 4 个 6 级哪吒(2×2)打工过渡，后期逐步全换 6 级后羿';
       field('[data-bp-summary]').textContent = summary;
     }
 
@@ -1087,7 +1200,7 @@
       const token = ++state.token; state.lastRound = 0; state.refreshed = 0; state.rejected.clear();
       log(mode === 'opening'
         ? '开始刷开局：' + (cfg.openingContinue ? '命中后自动无缝转入推关' : '命中后暂停手选') + '；开局阶段不用气；钻石上限 ' + cfg.openingDiamondLimit
-        : '开始上古战场推关（至通关' + cfg.stopRound + '关）：' + [cfg.autoLayout ? '自动布阵开战' : '手动布阵开战', cfg.autoSkill ? '自动选技' : '', cfg.autoFire ? '全程用气' : '', cfg.autoElixir ? '丹药升4级' : '', cfg.autoRevive ? '翻车复活' : ''].filter(Boolean).join(' + '));
+        : '开始上古战场推关（至通关' + cfg.stopRound + '关）：' + [cfg.autoLayout ? '自动布阵开战' : '手动布阵开战', cfg.autoSkill ? '自动选技' : '', cfg.autoFire ? '全程用气' : '', '自动丹药升4级', cfg.autoRevive ? '翻车复活' : ''].filter(Boolean).join(' + '));
       tick(token);
     }
 
@@ -1119,7 +1232,7 @@
   if (!w.__YD_BULWARK_CONSOLE_HOST__) w.document.body.appendChild(button);
 
   w.YDBulwark = {
-    version: 'console-v12-auto-bulwark',
+    version: 'console-v13-houyi-nezha',
     openPanel, stop,
     dispose() { stop('脚本已更新'); button.remove(); if (state.panel) state.panel.remove(); state.panel = null; },
     getConfig() { return JSON.parse(JSON.stringify(cfg)); },
