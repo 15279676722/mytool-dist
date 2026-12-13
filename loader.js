@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797135560842;
-    const releaseNotes = ["秘境寻宝新增648礼包自动补购，按角色和活动设置每次缺骰补购份数。默认0关闭，启用后替代钻石补骰，每笔最多99份，反复缺骰会再次扣券，无二次弹窗。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/b6e27d6c5e4544681c15ef105a93fcbc45a0e4fc';
+    const release = 1797137492554;
+    const releaseNotes = ["秘境648补购改为总上限扣减，买完归零不再复购","幸运扭蛋与月光宝盒支持同时运行（648补购串行防撞）","活动栏改为一行一个二级列表"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/0ea3572106ed69a7efef16abb6d82ad5ffe38d39';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
