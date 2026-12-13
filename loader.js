@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797092769933;
-    const releaseNotes = ["家园按选定种子和库存一键播种、施肥、收获，逐块确认后继续，未全部确认时暂停。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d499d58bb764833410f365a740d9628dc14acfa7';
+    const release = 1797134591085;
+    const releaseNotes = ["魔兽进阶强化显示请求类型、错误码与材料缺口。强化未提升继续尝试，明确限频时按回包等待，最多连续重试5次。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/bcfab810459b218ba3974127d7dc7aefdf1f6f6d';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
