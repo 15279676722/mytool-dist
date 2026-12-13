@@ -342,6 +342,31 @@
         const anyPos = placements(g, wk, b, false)[0];
         if (anyPos) return { kind: '悟空临时上阵', method: 'sendHeroChangePosRequest', args: [[wk.uid], [anyPos.pos]], tag: 14704, key: 'wk_tmp:' + wk.uid + ':' + anyPos.pos, hero: wk, target: anyPos };
       }
+      // 2c. 若悟空之前临时上阵在别处，且 D2/E2/E3 已全部解锁，则将其归位到蓝图精确位
+      if (deployedWukong.length === 1 && wukongSlot) {
+        const wk = deployedWukong[0], wkPos = uidPos(wukongSlot.row, wukongSlot.col);
+        if (Number(wk.pos) !== wkPos) {
+          const wkFoot = footprint(g, wk, wukongSlot.row, wukongSlot.col);
+          if (wkFoot.every(pt => b.unlocked.has(uidPos(pt.row, pt.col)))) {
+            const blockers = b.deployed.filter(h => {
+              if (h.uid === wk.uid) return false;
+              const dp = decode(h.pos);
+              return footprint(g, h, dp.row, dp.col).some(pt => wukongCells.has(uidPos(pt.row, pt.col)));
+            });
+            if (!blockers.length) {
+              const key = 'wk_home:' + wk.uid + ':' + wkPos;
+              if (!state.rejected.has(key)) return { kind: '悟空归位', method: 'sendHeroChangePosRequest', args: [[wk.uid], [wkPos]], tag: 14704, key, hero: wk, target: { row: wukongSlot.row, col: wukongSlot.col, pos: wkPos } };
+            } else {
+              const rm = blockers[0];
+              const alt = placements(g, rm, b, false).find(p => !footprint(g, rm, p.row, p.col).some(pt => wukongCells.has(uidPos(pt.row, pt.col))));
+              if (alt) {
+                const key = 'wk_home_shift:' + rm.uid + ':' + alt.pos;
+                if (!state.rejected.has(key)) return { kind: '挪位给悟空归位', method: 'sendHeroChangePosRequest', args: [[rm.uid], [alt.pos]], tag: 14704, key, hero: rm, target: alt };
+              }
+            }
+          }
+        }
+      }
     }
 
     // 3. 前期哪吒 (1003, 2x2) 打工逻辑：积极合 4->5->6，最多上阵 4 个 6 级哪吒
@@ -438,11 +463,17 @@
         if (pair.length >= 2) return { kind: '满格合成腾位', method: 'sendHeroCompRequest', args: [pair[0].uid, pair[1].uid], tag: 14705, key: 'board_merge:' + pair[1].uid };
       }
 
-      // 4d. 场上已满且无法再合出空位 -> 把 1 个打工哪吒换入暂存区（占1暂存槽换出棋盘4格给后羿）；若暂存区也满则先撤回备战，等暂存区后羿上阵后再把哪吒塞回暂存区！
+      // 4d. 场上已满且无法再合出空位 -> 替换打工哪吒腾出 4 格：
+      //     保护：若只剩 6 级满星哪吒且手头待上阵后羿 < 3 个、暂存区还有空位，先把后羿存进暂存区攒够再换，避免换掉 6 级哪吒留出 3 个空格掉战力
       if (deployedNezha.length) {
         const dropNz = deployedNezha.slice().sort((a, b) => Number(a.level) - Number(b.level))
           .find(nz => !state.rejected.has('replace_nz:' + nz.uid));
         if (dropNz) {
+          const waitingHouYi = targetBench.filter(x => Number(x.id) === 1001).length;
+          if (Number(dropNz.level) >= 6 && waitingHouYi < 3 && freeStaging > 0 && Number(h.pos) === -1) {
+            const skey = 'stage:' + h.uid;
+            if (!state.rejected.has(skey)) return { kind: '暂存攒后羿', method: 'sendHeroChangePosRequest', args: [[h.uid], [-2]], tag: 14704, key: skey, hero: h };
+          }
           state.parkedNezha.add(dropNz.uid);
           const dest = freeStaging > 0 ? -2 : -1;
           return { kind: dest === -2 ? '哪吒换入暂存区' : '撤下哪吒腾4格', method: 'sendHeroChangePosRequest', args: [[dropNz.uid], [dest]], tag: 14704, key: 'replace_nz:' + dropNz.uid, hero: dropNz };
@@ -960,7 +991,7 @@
           if (plan) {
             log('第' + round + '关 · ' + plan.kind + (plan.hero ? ' ' + (Number(plan.hero.id) === 0 ? '地块' : heroName(g, plan.hero.id)) : '') + (plan.target ? ' → ' + String.fromCharCode(65 + plan.target.col) + (plan.target.row + 1) : ''));
             try { await native(m, plan); synchronizeReadyView(m, view); }
-            catch (e) { if (['扩格', '放入暂存区', '撤下腾位', '撤下过渡卡', '哪吒换入暂存区', '撤下哪吒腾4格', '挪位腾2×2给哪吒'].includes(plan.kind) && e.rejectedReply) { state.rejected.add(plan.key); log(plan.kind + '未通过，尝试其他方案'); } else throw e; }
+            catch (e) { if (['扩格', '放入暂存区', '暂存攒后羿', '撤下腾位', '撤下过渡卡', '哪吒换入暂存区', '撤下哪吒腾4格', '挪位腾2×2给哪吒', '悟空归位', '挪位给悟空归位'].includes(plan.kind) && e.rejectedReply) { state.rejected.add(plan.key); log(plan.kind + '未通过，尝试其他方案'); } else throw e; }
             return;
           }
 
