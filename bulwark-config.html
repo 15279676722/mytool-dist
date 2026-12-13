@@ -996,8 +996,10 @@
           } finally { if (!view._close) view.clickMaskGr.visible = false; }
         }
       }
-    } catch (e) { stop(e.message || String(e)); return; } finally { state.busy = false; renderStatus(); }
-    if (alive(token)) state.timer = setTimeout(() => tick(token), (state.mode === 'normal' && cfg.autoFire) ? 180 : 380);
+    } catch (e) { stop(e.message || String(e)); } finally {
+      state.busy = false; renderStatus();
+      if (alive(token)) state.timer = setTimeout(() => tick(token), (state.mode === 'normal' && cfg.autoFire) ? 180 : 380);
+    }
   }
 
   function save() { cleanCfg(game()); w.localStorage.setItem(KEY, JSON.stringify(cfg)); log('上古战场策略已保存；运行中会在下一次操作时生效'); }
