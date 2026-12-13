@@ -1,8 +1,8 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797134591085;
-    const releaseNotes = ["魔兽进阶强化显示请求类型、错误码与材料缺口。强化未提升继续尝试，明确限频时按回包等待，最多连续重试5次。"];
+    const release = 1797135044140;
+    const releaseNotes = ["更新检测并行读取三个 GitHub 地址，自动选择有效的最高版本。","魔兽强化显示错误码与材料缺口，限频时等待重试。"];
     const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/bcfab810459b218ba3974127d7dc7aefdf1f6f6d';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
@@ -147,6 +147,28 @@
         }).finally(() => clearTimeout(timer));
     }
     function watchUpdates(box) {
+        async function newestLoader(signal) {
+            const t=Date.now();
+            const urls=[
+                'https://raw.githubusercontent.com/15279676722/mytool-dist/master/loader.js?t='+t,
+                'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/loader.js?t='+t,
+                'https://api.github.com/repos/15279676722/mytool-dist/contents/loader.js?ref=master&t='+t
+            ];
+            const results=await Promise.allSettled(urls.map(async (url,i)=>{
+                const headers=i===2?{Accept:'application/vnd.github.raw+json'}:{};
+                const r=await fetch(url,{headers,cache:'no-store',signal,redirect:'error'});
+                if(!r.ok)throw Error('HTTP '+r.status);
+                const code=await r.text();
+                const version=Number(/const release = ([0-9]+);/.exec(code)?.[1]);
+                if(!Number.isSafeInteger(version)||version<=0||!code.includes('const releaseNotes = ')||
+                   !/const base = 'https:\/\/raw\.githubusercontent\.com\/15279676722\/mytool-dist\/[a-f0-9]{40}';/.test(code)||
+                   !code.includes('watchUpdates(box)'))throw Error('加载器内容不完整');
+                return {code,version};
+            }));
+            const valid=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
+            if(!valid.length)throw Error('所有更新地址均不可用');
+            return valid.sort((a,b)=>b.version-a.version)[0];
+        }
         async function approveUpdate(code) {
             const pref='yd_skip_update_confirm';
             try {if(localStorage.getItem(pref)==='1')return true;} catch {}
@@ -161,10 +183,13 @@
             document.body.append(dialog);
             return new Promise(resolve=>{
                 const [cancel,ok]=dialog.querySelectorAll('button');
-                cancel.onclick=()=>dialog.close('cancel');
-                ok.onclick=()=>dialog.close('ok');
-                dialog.onclose=()=>{
-                    const accepted=dialog.returnValue==='ok'&&box.isConnected;
+                cancel.onclick=()=>finish('cancel');
+                ok.onclick=()=>finish('ok');
+                dialog.onclose=()=>finish(dialog.returnValue);
+                function finish(value){
+                    dialog.onclose=null;
+                    if(dialog.open)dialog.close(value);
+                    const accepted=value==='ok'&&box.isConnected;
                     if(accepted&&dialog.querySelector('input').checked)try{localStorage.setItem(pref,'1')}catch{}
                     dialog.remove();resolve(accepted);
                 };
@@ -187,10 +212,7 @@
             if (apply) {updating=true;button.disabled=true;button.textContent='更新中';}
             const abort=new AbortController(), timeout=setTimeout(()=>abort.abort(),12000);
             try {
-                const r=await fetch('https://raw.githubusercontent.com/15279676722/mytool-dist/master/loader.js?t='+Date.now(),{cache:'no-store',signal:abort.signal,redirect:'error'});
-                if (!r.ok) throw Error('HTTP '+r.status);
-                const code=await r.text();
-                const version=Number(/const release = ([0-9]+);/.exec(code)?.[1]);
+                const {code,version}=await newestLoader(abort.signal);
                 if (!box.isConnected) return;
                 if (!(version>release && version>=latest)) {
                     if (apply) throw Error('未取得最新版，请稍后重试');
