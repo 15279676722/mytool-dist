@@ -1,25 +1,37 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797260300000;
+    const release = 1797260600000;
     const releaseNotes = ["出战魔兽金币洗练调整为中高级攻击百分比和血量百分比，命中任意三种替换后继续，四种齐全即停。","重复词条只计一次，当前已齐四种不再洗练，技能位不足四个时暂停。"];
     const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a70b71ef7e61f68b692df9bc4c0f1968990397dc';
+    const versionBases = [
+        'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@a70b71ef7e61f68b692df9bc4c0f1968990397dc',
+        'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/a70b71ef7e61f68b692df9bc4c0f1968990397dc',
+        base
+    ];
     const controlUrls = [
+        'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@master/feature_control.js',
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
-
-        'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://raw.githack.com/15279676722/mytool-dist/master/feature_control.js',
-        'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@master/feature_control.js'
+        'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js'
     ];
     const commitFeedUrl =
         'https://gh-proxy.com/https://github.com/15279676722/mytool-dist/commits/master.atom';
     const stamp = '?t=' + Date.now();
     const runtimeToken = 'yd-20261204-7f1c9e3b6a2d4f50-b1e7a934';
     function loadFromVersion(path) {
-        return fetch(base + '/' + path + stamp).then((response) => {
-            if (!response.ok) throw new Error(path + ' HTTP ' + response.status);
-            return response.text();
-        });
+        let idx = 0;
+        function next() {
+            if (idx >= versionBases.length) return Promise.reject(new Error(path + ' 所有线路均加载失败'));
+            const url = versionBases[idx++] + '/' + path + stamp;
+            const ctrl = new AbortController();
+            const tm = setTimeout(() => ctrl.abort(), 8000);
+            return fetch(url, { cache: 'no-store', signal: ctrl.signal }).then((response) => {
+                if (!response.ok) throw new Error(path + ' HTTP ' + response.status);
+                return response.text();
+            }).finally(() => clearTimeout(tm)).catch(() => next());
+        }
+        return next();
     }
     function closePreviousConsole() {
         for (const id of ['yd_stop','sk_stop','soc_stop','er_stop','ec_stop','ac_stop','ms_stop','gp_close','yd_secret_648_close','yd_pt_stop']) document.getElementById(id)?.click();
@@ -108,26 +120,17 @@
         }).finally(() => clearTimeout(timer));
     }
     function loadControl() {
-        return Promise.all(
-            controlUrls.map((url, index) =>
-                loadControlUrl(url, index).catch((error) => {
-                    console.warn('[loader] 开关文件地址失败:', url, error);
-                    return null;
-                })
-            ).concat([
-                loadLatestControlFromCommit().catch((error) => {
-                    console.warn('[loader] 最新提交开关读取失败:', error);
-                    return null;
-                })
-            ])
-        ).then((items) => {
-            const valid = items.filter(Boolean);
-            if (!valid.length) throw new Error('所有开关文件地址均读取失败');
-            valid.sort((a, b) =>
-                (b.version - a.version) || (a.index - b.index)
-            );
-            return valid[0];
-        });
+        let idx = 0;
+        function next() {
+            if (idx >= controlUrls.length) {
+                return loadLatestControlFromCommit().catch(() => {
+                    throw new Error('所有开关文件地址均读取失败');
+                });
+            }
+            const i = idx++;
+            return loadControlUrl(controlUrls[i], i).catch(() => next());
+        }
+        return next();
     }
     function loadLatestControlFromCommit() {
         const controller = new AbortController();
@@ -155,8 +158,8 @@
         async function newestLoader(signal) {
             const t=Date.now();
             const urls=[
-                'https://raw.githubusercontent.com/15279676722/mytool-dist/master/loader.js?t='+t,
-                'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/loader.js?t='+t
+                'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/loader.js?t='+t,
+                'https://raw.githubusercontent.com/15279676722/mytool-dist/master/loader.js?t='+t
             ];
             const results=await Promise.allSettled(urls.map(async (url,i)=>{
                 const headers=i===2?{Accept:'application/vnd.github.raw+json'}:{};
