@@ -238,7 +238,7 @@
         const timer=setInterval(()=>check(),180000);
         check();
     }
-    return Promise.all([loadControl(), loadFromVersion('console.protected.js')])
+    return Promise.all([loadControl(), loadFromVersion('console.protected.js?v=1797257604891')])
         .then(([controlResult, code]) => {
             new Function(code);
             eval(controlResult.code);
