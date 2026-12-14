@@ -1,12 +1,12 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797259800000;
+    const release = 1797260300000;
     const releaseNotes = ["出战魔兽金币洗练调整为中高级攻击百分比和血量百分比，命中任意三种替换后继续，四种齐全即停。","重复词条只计一次，当前已齐四种不再洗练，技能位不足四个时暂停。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/c720042579c2d643140f9aa0bc1350b00776d49c';
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a70b71ef7e61f68b692df9bc4c0f1968990397dc';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
-        'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
+
         'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://raw.githack.com/15279676722/mytool-dist/master/feature_control.js',
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@master/feature_control.js'
@@ -23,6 +23,8 @@
     }
     function closePreviousConsole() {
         for (const id of ['yd_stop','sk_stop','soc_stop','er_stop','ec_stop','ac_stop','ms_stop','gp_close','yd_secret_648_close','yd_pt_stop']) document.getElementById(id)?.click();
+        try { window.YDArenaPvP && typeof window.YDArenaPvP.dispose === 'function' && window.YDArenaPvP.dispose(); } catch (_) {}
+        try { window.YDDragonTD && typeof window.YDDragonTD.dispose === 'function' && window.YDDragonTD.dispose(); } catch (_) {}
         const closeButton = document.getElementById('yd_close');
         if (closeButton) closeButton.click();
         [
@@ -37,7 +39,10 @@
             'yd_gift_panel',
             'yd_secret_648_panel',
             'yd_secret_purchase_panel',
-            'yd_partner_panel'
+            'yd_partner_panel',
+            'yd_arena_pvp_panel',
+            'yd_dragontd_panel',
+            'yd_artifact_retain_panel'
         ].forEach((id) => document.getElementById(id)?.remove());
         return new Promise((resolve) => setTimeout(resolve, 80));
     }
@@ -151,8 +156,7 @@
             const t=Date.now();
             const urls=[
                 'https://raw.githubusercontent.com/15279676722/mytool-dist/master/loader.js?t='+t,
-                'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/loader.js?t='+t,
-                'https://api.github.com/repos/15279676722/mytool-dist/contents/loader.js?ref=master&t='+t
+                'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/loader.js?t='+t
             ];
             const results=await Promise.allSettled(urls.map(async (url,i)=>{
                 const headers=i===2?{Accept:'application/vnd.github.raw+json'}:{};
@@ -238,7 +242,7 @@
         const timer=setInterval(()=>check(),180000);
         check();
     }
-    return Promise.all([loadControl(), loadFromVersion('console.protected.js?v=1797257604891')])
+    return Promise.all([loadControl(), loadFromVersion('console.protected.js')])
         .then(([controlResult, code]) => {
             new Function(code);
             eval(controlResult.code);
