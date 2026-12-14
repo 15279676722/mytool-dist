@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797180786749;
-    const releaseNotes = ["上古战场技能配置升级：按英雄/公共技能 Tab 过滤，左侧拖入右侧队列按顺序生效","右侧最终优先级队列支持直接鼠标上下拖拽重排、一键置顶与移出"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/4141c90f3bc3f59d83a2df7aa1442bdae76b2c2e';
+    const release = 1797250800000;
+    const releaseNotes = ["上古战场合并为单一「开始/停止」按钮：刷开局改为开关，自动按当前关卡进度衔接推关","上古战场升星丹药、补气道具、复活道具改为代金券静默自动购买，不再弹出确认框"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/cf2548eb1635f209905b5d83d13fc5cec95438e9';
     const controlUrls = [
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://ghfast.top/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
