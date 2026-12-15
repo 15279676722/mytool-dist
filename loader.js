@@ -1,7 +1,7 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797344800000;
+    const release = 1797347000000;
     const releaseNotes = ["出战魔兽金币洗练调整为中高级攻击百分比和血量百分比，命中任意三种替换后继续，四种齐全即停。","重复词条只计一次，当前已齐四种不再洗练，技能位不足四个时暂停。"];
     const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/18e001768ec00d54fdce7c2016d1d4d3b10095b7';
     const versionBases = [
@@ -37,6 +37,7 @@
         for (const id of ['yd_stop','sk_stop','soc_stop','er_stop','ec_stop','ac_stop','ms_stop','gp_close','yd_secret_648_close','yd_pt_stop']) document.getElementById(id)?.click();
         try { window.YDArenaPvP && typeof window.YDArenaPvP.dispose === 'function' && window.YDArenaPvP.dispose(); } catch (_) {}
         try { window.YDDragonTD && typeof window.YDDragonTD.dispose === 'function' && window.YDDragonTD.dispose(); } catch (_) {}
+        try { window.YDBulwark && typeof window.YDBulwark.dispose === 'function' && window.YDBulwark.dispose(); } catch (_) {}
         const closeButton = document.getElementById('yd_close');
         if (closeButton) closeButton.click();
         [
@@ -54,6 +55,7 @@
             'yd_partner_panel',
             'yd_arena_pvp_panel',
             'yd_dragontd_panel',
+            'yd_bulwark_automation',
             'yd_artifact_retain_panel'
         ].forEach((id) => document.getElementById(id)?.remove());
         return new Promise((resolve) => setTimeout(resolve, 80));
