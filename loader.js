@@ -1,12 +1,12 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797354480000;
+    const release = 1797354960000;
     const releaseNotes = ["出战魔兽金币洗练调整为中高级攻击百分比和血量百分比，命中任意三种替换后继续，四种齐全即停。","重复词条只计一次，当前已齐四种不再洗练，技能位不足四个时暂停。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/335a909e7300961d16b4e31aeb3749066a37cd28';
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/4ff4ba7bb91731c0d0c870139acfde2e9aead3c2';
     const versionBases = [
-        'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@335a909e7300961d16b4e31aeb3749066a37cd28',
-        'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/335a909e7300961d16b4e31aeb3749066a37cd28',
+        'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@4ff4ba7bb91731c0d0c870139acfde2e9aead3c2',
+        'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/4ff4ba7bb91731c0d0c870139acfde2e9aead3c2',
         base
     ];
     const controlUrls = [
