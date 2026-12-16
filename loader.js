@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797415315727;
-    const releaseNotes = ["修复下载线路加载旧包，千里独行可选择高分或省券走法。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/f1f229652a340235bc0e7a1e8f5426bfe102be95';
+    const release = 1797416040000;
+    const releaseNotes = ["千里独行新增「极限冲分 · 道具不限」模式（优先中军帅十字连招、横冲直撞穿线、随心移位卡位、第1000回合放开吃最高分）及可选自动复活。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/5f472e99f22fb4a893ed29c186b18c6d86ed9002';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
