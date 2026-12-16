@@ -3,16 +3,14 @@
 (function () {
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
-  const loaderVersion = "202612161723";
-  const commit = "1356a7d140220e9bbf4d8403d2e5413f1026fe39";
+  const loaderVersion = "202612161845";
+  const commit = "1c015c804718dd41733911ffe6aefb00837b6aa8";
   const stamp = "?t=" + Date.now();
   const urls = [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/" +
-      "15279676722/mytool-dist/" + commit + "/starter.protected.js" + stamp,
-    "https://ghfast.top/https://raw.githubusercontent.com/" +
-      "15279676722/mytool-dist/" + commit + "/starter.protected.js" + stamp,
     "https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@" +
-      commit + "/starter.protected.js" + stamp
+      commit + "/starter.protected.js" + stamp,
+    "https://gh-proxy.com/https://raw.githubusercontent.com/" +
+      "15279676722/mytool-dist/" + commit + "/starter.protected.js" + stamp
   ];
 
   function removePreviousVersion() {
