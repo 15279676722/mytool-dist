@@ -1,12 +1,13 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797415151328;
-    const releaseNotes = ["活动 → 千里独行顶部并排显示高分和省券走法。活动未加载也能选，打开后可重新读取。修正运行包版本显示。"];
+    const release = 1797415315727;
+    const releaseNotes = ["修复下载线路加载旧包，千里独行可选择高分或省券走法。"];
     const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/f1f229652a340235bc0e7a1e8f5426bfe102be95';
+    const runtimeCommit = base.split('/').pop();
     const versionBases = [
-        'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@e7f23bd8b0132429377d65e2a2c483cd03c2d288',
-        'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/e7f23bd8b0132429377d65e2a2c483cd03c2d288',
+        'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
+        'https://gh-proxy.com/' + base,
         base
     ];
     const controlUrls = [
@@ -161,10 +162,11 @@
             const t=Date.now();
             const urls=[
                 'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/loader.js?t='+t,
-                'https://raw.githubusercontent.com/15279676722/mytool-dist/master/loader.js?t='+t
+                'https://raw.githubusercontent.com/15279676722/mytool-dist/master/loader.js?t='+t,
+                'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/loader.js?t='+t
             ];
             const results=await Promise.allSettled(urls.map(async (url,i)=>{
-                const headers=i===2?{Accept:'application/vnd.github.raw+json'}:{};
+                const headers={};
                 const r=await fetch(url,{headers,cache:'no-store',signal,redirect:'error'});
                 if(!r.ok)throw Error('HTTP '+r.status);
                 const code=await r.text();
