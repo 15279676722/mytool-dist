@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797416400000;
-    const releaseNotes = ["秘境寻宝普通骰子与黄金骰子全面加速：零等待间隔 + 自适应3并发（限频自动退避降并发并恢复）+ 批量关弹窗与按需领奖。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/4090db45a7bc14fce5be5991275482dabeaf3010';
+    const release = 1797416700000;
+    const releaseNotes = ["秘境寻宝新增「骰子倍速」切换（1x/2x/3x稳定单发 · 5x/8x并发极速），普通/黄金骰子共用且运行中即时生效。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d5f546f3e4540837feb8766ae1e26d4460a52feb';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
