@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797355200000;
-    const releaseNotes = ["出战魔兽金币洗练调整为中高级攻击百分比和血量百分比，命中任意三种替换后继续，四种齐全即停。","重复词条只计一次，当前已齐四种不再洗练，技能位不足四个时暂停。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e7f23bd8b0132429377d65e2a2c483cd03c2d288';
+    const release = 1797405123608;
+    const releaseNotes = ["开箱菜单新增一键开箱，按今日剩余额度和库存转换，最多100万箱。转换获得经验和至尊神石，不产出装备。神石到账后按精炼次数上限自动精炼。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a05827724714e32ad712886c4c3fa81148215676';
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@e7f23bd8b0132429377d65e2a2c483cd03c2d288',
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/e7f23bd8b0132429377d65e2a2c483cd03c2d288',
