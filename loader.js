@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797526200000;
-    const releaseNotes = ["修复法术缺口计算（上限改为真实满级60/满星20，不再误算到99级/99星），并同步更新控制台运行包日期时间。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/eb6608521ac0d5c265746fa4089710d921e55bfc';
+    const release = 1797526700000;
+    const releaseNotes = ["控制台新增「群雄」栏目，并将「法术一键升级」移入其中。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/669c1594e61a56859d1a2bfcc99b4cdaa9fb4a6c';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
