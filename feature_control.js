@@ -26,7 +26,7 @@
     // 允许使用辅助的区服 ID 数组。
     // 这里填写界面上的区服序号。运行时会用 UserInfo.ServerID / 1000 比较。
     // 数组为空、读不到当前区服、或当前区服不在数组内时，所有功能都不可用。
-    allowedServerIds: [9],
+    allowedServerIds: [1,9],
 
     // 区服不匹配时显示的提示文字。
     serverDeniedMessage: "当前账号所在区服未获授权，请联系qq2043037861",
