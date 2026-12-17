@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797416700000;
-    const releaseNotes = ["秘境寻宝新增「骰子倍速」切换（1x/2x/3x稳定单发 · 5x/8x并发极速），普通/黄金骰子共用且运行中即时生效。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d5f546f3e4540837feb8766ae1e26d4460a52feb';
+    const release = 1797521500000;
+    const releaseNotes = ["千里独行精简为「极限冲分 / 省券」双模式，极限冲分新增第980~1000回合残局清盘（优先扫光角落18分小兵，冲击41850满分）。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/cbde17104e1a7dd28d820d00915ce6c2467589ee';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
