@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797521500000;
-    const releaseNotes = ["千里独行精简为「极限冲分 / 省券」双模式，极限冲分新增第980~1000回合残局清盘（优先扫光角落18分小兵，冲击41850满分）。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/cbde17104e1a7dd28d820d00915ce6c2467589ee';
+    const release = 1797522000000;
+    const releaseNotes = ["新增「法术一键升级」（活动 → 法术一键升级）：支持检测缺口、够满则精确零超开拉满、不够可选留着自选包或确认平均升级。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/864e9adf84591a03638dedd6a5b39d7d596720c8';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
