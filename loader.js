@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797526700000;
-    const releaseNotes = ["控制台新增「群雄」栏目，并将「法术一键升级」移入其中。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/669c1594e61a56859d1a2bfcc99b4cdaa9fb4a6c';
+    const release = 1797527400000;
+    const releaseNotes = ["千里独行极限冲分新增「940~998回合留帅清杂 + 第999回合精准吃帅」绝杀连招，把十字全清带进第1000回合冲41850满分。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/80e202a2ee2cf2977766456d49dd55936e80f920';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
