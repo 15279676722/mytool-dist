@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797527400000;
-    const releaseNotes = ["千里独行极限冲分新增「940~998回合留帅清杂 + 第999回合精准吃帅」绝杀连招，把十字全清带进第1000回合冲41850满分。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/80e202a2ee2cf2977766456d49dd55936e80f920';
+    const release = 1797530400000;
+    const releaseNotes = ["千里独行极限冲分强化「940~998回合死守留帅(-5000)」，即使场上只剩帅也不提前吃，稳稳留到第999回合吃帅进第1000回合十字全清。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/9f34c49c3e94d1fdfa028c0062f8057642fe7475';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
