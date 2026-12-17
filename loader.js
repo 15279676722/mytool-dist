@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797522000000;
-    const releaseNotes = ["新增「法术一键升级」（活动 → 法术一键升级）：支持检测缺口、够满则精确零超开拉满、不够可选留着自选包或确认平均升级。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/864e9adf84591a03638dedd6a5b39d7d596720c8';
+    const release = 1797525900000;
+    const releaseNotes = ["千里独行极限冲分再优化：惩罚0吃子空过(-45)并强化全程多杀权重(+28/子)，避免随心移位浪费回合，保持全程空盘冲41850。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/c37c0db9650dd621bd7151493c1808a5aa5261ef';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
