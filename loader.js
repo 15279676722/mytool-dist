@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797601500000;
-    const releaseNotes = ["修复战宠塔防狗「正义守护」护盾未触发的BUG：游戏引擎原方法名拼写为 getMonsetrUidsByCamp，现改为直接读取 _monsterEntityList 并升级 arena_pvp 至 v13。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/358a255b1c5ca686a2eed0f8ee6080299a40cc9d';
+    const release = 1797602100000;
+    const releaseNotes = ["战宠塔防新增「空位≤N时合成低星保留宠」可配置参数（默认1，支持设0=满格才合），同时将脚本操作节拍从350ms提速到180ms（arena_pvp v14）。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/ae8999c704f56125ff887da56f86acb755bf3c1e';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
