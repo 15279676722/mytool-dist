@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797607800000;
-    const releaseNotes = ["修复双塔奇兵打完后卡在战场不退出的BUG（v21）：有超月卡时结算页隐藏了certainBtn只显示免广告双倍watchBtn，现改为优先点watchBtn领双倍并兜底关闭DefenceTowerBattleLayer战场层。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/ae0feb9faacff1b0296383c54f87e7697cc5325a';
+    const release = 1797608400000;
+    const releaseNotes = ["修复双塔奇兵升级/选卡后不自动点底部「刷新」出新卡的BUG（v22）：候选卡栏不可见且金币够刷新时自动调用 OnRefreshClick 出卡。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/75fa45045721e946ee7292857f3be628da4a28fb';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
