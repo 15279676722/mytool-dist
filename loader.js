@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797604500000;
-    const releaseNotes = ["战宠塔防新增「夜间全自动守护」（v17）：自动从任意页面打开战宠塔防入口、实时监测GameSocket断线/掉线超时自动刷新、到点先等本局结算完再安全重启，重启进主城后自动续打。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/cdc3a1b50fda5b3715fb1c0d696ba1f2e45378c0';
+    const release = 1797605400000;
+    const releaseNotes = ["战宠塔防新增「猫狗保底数量」保护（默认8只可调，v18）：场上猫+狗不足保底且满格+够召唤时，优先卖掉占坑最高星猪/兔腾位，绝不牺牲猫/狗对子；达标后再合低星猫/狗升星。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e0ac23a8a11b6707ecc7b89b2ecaa3331574a010';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
