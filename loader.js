@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797593400000;
-    const releaseNotes = ["修复法术一键升级报「暂无可读取的法术」问题，并在检测缺口结果底部直接显示稀有/精良总缺口与还差多少个紫自选包。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/112b521b78b1c2ac40f4e8147ededd9739bb726f';
+    const release = 1797594060000;
+    const releaseNotes = ["战宠塔防新增：每步合成详细日志，以及满格且无任何可合对子时兜底卖出最高星猪/兔腾位。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/00a2d13805f694bf8f29d6659faec578aeed6621';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
