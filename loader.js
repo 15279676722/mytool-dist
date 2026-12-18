@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797602800000;
-    const releaseNotes = ["战宠塔防新增每局耗时记录：对局中状态栏实时显示「已打 X分Y秒」，每局结算日志记录本局耗时、累计局数与平均耗时（arena_pvp v15）。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/327cabeb93cf61abde38a8cea1da1d97f5b5da3f';
+    const release = 1797603400000;
+    const releaseNotes = ["战宠塔防优化（v16）：1) 满格兜底卖最高星猪/兔改为仅在金币够下次召唤时才卖，不白白空位丢输出；2) 狗护盾触发改为严格按进度阈值（默认90%可配置，不再在55%提前开导致失效）。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/146257eb4776017bebe101cb0a3fac6271f43a7b';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
