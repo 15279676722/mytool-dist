@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797603400000;
-    const releaseNotes = ["战宠塔防优化（v16）：1) 满格兜底卖最高星猪/兔改为仅在金币够下次召唤时才卖，不白白空位丢输出；2) 狗护盾触发改为严格按进度阈值（默认90%可配置，不再在55%提前开导致失效）。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/146257eb4776017bebe101cb0a3fac6271f43a7b';
+    const release = 1797604500000;
+    const releaseNotes = ["战宠塔防新增「夜间全自动守护」（v17）：自动从任意页面打开战宠塔防入口、实时监测GameSocket断线/掉线超时自动刷新、到点先等本局结算完再安全重启，重启进主城后自动续打。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/cdc3a1b50fda5b3715fb1c0d696ba1f2e45378c0';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
