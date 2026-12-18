@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797594400000;
-    const releaseNotes = ["修复法术一键升级开完包后不自动升星/升级的问题（补齐 IsCanStarUp 校验、等待回包确认，且背包碎片已够时跳过开包直接拉满）。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/1b933f8c680687b43f4c19a19e7bec5109569b78';
+    const release = 1797596400000;
+    const releaseNotes = ["家园全自动升级：新增「全自动分析主线任务」（自动选未达标沙/水/土地与最高级种子、优先升任务天赋、自动领奖跨级升家园）及「自动升级全部地块/金土地」。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/bd34e38c0aaca317e55b28b04ae4abefe2edb836';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
