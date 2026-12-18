@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797608400000;
-    const releaseNotes = ["修复双塔奇兵升级/选卡后不自动点底部「刷新」出新卡的BUG（v22）：候选卡栏不可见且金币够刷新时自动调用 OnRefreshClick 出卡。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/75fa45045721e946ee7292857f3be628da4a28fb';
+    const release = 1797609000000;
+    const releaseNotes = ["修复双塔奇兵满格刷出核心卡却被误刷掉且永远不扩建战车的BUG（v23）：满格刷到未上阵核心卡时锁盘攒钱扩建，绝不刷掉核心卡；满员未满级时优先攒钱扩建不再乱刷。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/5a7eeade010aa117f0791d2a4d087e63582e0173';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
