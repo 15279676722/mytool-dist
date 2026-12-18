@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797597900000;
-    const releaseNotes = ["家园新增30元种子礼包购买功能：支持设置每轮购买数量(1-99)，弹出30元档时自动一次性代金券买入（或点击「立即买30元礼包」），严格跳过68/128等高价档。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/1cbe8affcb433d4247171d37911d6411af6e5917';
+    const release = 1797598500000;
+    const releaseNotes = ["1) 战宠塔防新增狗「正义守护」智能护盾判断：平时不抢CD，怪物逼近基地65%/≤7秒预留CD，80%/≤3.8秒或Boss逼近且基地无盾时秒开护盾；2) 家园种子礼包改为「30/60(68)档买99、其他档买1」自动连续快速买完一轮。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a0188dfb18236def0f997c33066c771ff06300c9';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
