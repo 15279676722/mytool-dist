@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797605400000;
-    const releaseNotes = ["战宠塔防新增「猫狗保底数量」保护（默认8只可调，v18）：场上猫+狗不足保底且满格+够召唤时，优先卖掉占坑最高星猪/兔腾位，绝不牺牲猫/狗对子；达标后再合低星猫/狗升星。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e0ac23a8a11b6707ecc7b89b2ecaa3331574a010';
+    const release = 1797606300000;
+    const releaseNotes = ["战宠塔防界面与日志文案统一改为「保留宠保底 / 优先卖腾位宠」，与任意勾选组合保持一致（arena_pvp v19）。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/416e7be0538c4b7d9215ed7821fdab862aa8fb7c';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
