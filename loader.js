@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797596400000;
-    const releaseNotes = ["家园全自动升级：新增「全自动分析主线任务」（自动选未达标沙/水/土地与最高级种子、优先升任务天赋、自动领奖跨级升家园）及「自动升级全部地块/金土地」。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/bd34e38c0aaca317e55b28b04ae4abefe2edb836';
+    const release = 1797597000000;
+    const releaseNotes = ["群雄栏目新增「群雄招募与分解」「秘宝招募与分解」：支持「只抽1次即放弃刷新」（不管后续资源）、「只抽红」、以及一键自动分解满星多余碎片并换光普通招募令/普通寻宝令。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/4a229459fd99811ffa1fe1eb46fa7342f98da8ff';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
