@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797597000000;
-    const releaseNotes = ["群雄栏目新增「群雄招募与分解」「秘宝招募与分解」：支持「只抽1次即放弃刷新」（不管后续资源）、「只抽红」、以及一键自动分解满星多余碎片并换光普通招募令/普通寻宝令。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/4a229459fd99811ffa1fe1eb46fa7342f98da8ff';
+    const release = 1797597900000;
+    const releaseNotes = ["家园新增30元种子礼包购买功能：支持设置每轮购买数量(1-99)，弹出30元档时自动一次性代金券买入（或点击「立即买30元礼包」），严格跳过68/128等高价档。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/1cbe8affcb433d4247171d37911d6411af6e5917';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
