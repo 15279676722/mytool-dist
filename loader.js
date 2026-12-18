@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797598500000;
-    const releaseNotes = ["1) 战宠塔防新增狗「正义守护」智能护盾判断：平时不抢CD，怪物逼近基地65%/≤7秒预留CD，80%/≤3.8秒或Boss逼近且基地无盾时秒开护盾；2) 家园种子礼包改为「30/60(68)档买99、其他档买1」自动连续快速买完一轮。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a0188dfb18236def0f997c33066c771ff06300c9';
+    const release = 1797599100000;
+    const releaseNotes = ["家园种子礼包改为独立后台并发协程，与种地/施肥/收获/训练100%并行不卡顿；新增模式切换（缺种或肥料<5万时买一轮 / 边种边持续循环买），且单轮回到已买档位自动收尾。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/0fcedd9909e6f3b7ec4ac862e1ee25939166a1d7';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
