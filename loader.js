@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797534120000;
-    const releaseNotes = ["修复千里独行终局回合偏移：第940~997回合死守留帅，第998回合吃帅，最后一手（第999回合）十字全清收官！"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a563a21fe4f0de42232c952fd24c88ba551419d0';
+    const release = 1797593400000;
+    const releaseNotes = ["修复法术一键升级报「暂无可读取的法术」问题，并在检测缺口结果底部直接显示稀有/精良总缺口与还差多少个紫自选包。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/112b521b78b1c2ac40f4e8147ededd9739bb726f';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
