@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797606300000;
-    const releaseNotes = ["战宠塔防界面与日志文案统一改为「保留宠保底 / 优先卖腾位宠」，与任意勾选组合保持一致（arena_pvp v19）。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/416e7be0538c4b7d9215ed7821fdab862aa8fb7c';
+    const release = 1797607000000;
+    const releaseNotes = ["战宠塔防新增持久化战绩统计（v20）：记录累计开局数、结算数、胜/负场次、胜率、平均耗时与自动重启次数，刷新/重启后完整保留不丢失，并支持手动「清零战绩」。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a3506039f16f8aaa1a381ca5e810aa55535a88cf';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
