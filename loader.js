@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797594060000;
-    const releaseNotes = ["战宠塔防新增：每步合成详细日志，以及满格且无任何可合对子时兜底卖出最高星猪/兔腾位。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/00a2d13805f694bf8f29d6659faec578aeed6621';
+    const release = 1797594400000;
+    const releaseNotes = ["修复法术一键升级开完包后不自动升星/升级的问题（补齐 IsCanStarUp 校验、等待回包确认，且背包碎片已够时跳过开包直接拉满）。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/1b933f8c680687b43f4c19a19e7bec5109569b78';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
