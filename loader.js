@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797600800000;
-    const releaseNotes = ["修复秘宝招募调用参数反了导致无反应的BUG（sendPoolDrawRequest(poolId, 1)）；主栏目改名为「群雄·秘宝」，池101/102改名为「常驻寻宝 / 限时寻宝」。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/0cc4d536fb374f8fac7432997f985c2b5ca00a3f';
+    const release = 1797601500000;
+    const releaseNotes = ["修复战宠塔防狗「正义守护」护盾未触发的BUG：游戏引擎原方法名拼写为 getMonsetrUidsByCamp，现改为直接读取 _monsterEntityList 并升级 arena_pvp 至 v13。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/358a255b1c5ca686a2eed0f8ee6080299a40cc9d';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
