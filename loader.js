@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797609000000;
-    const releaseNotes = ["修复双塔奇兵满格刷出核心卡却被误刷掉且永远不扩建战车的BUG（v23）：满格刷到未上阵核心卡时锁盘攒钱扩建，绝不刷掉核心卡；满员未满级时优先攒钱扩建不再乱刷。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/5a7eeade010aa117f0791d2a4d087e63582e0173';
+    const release = 1797609800000;
+    const releaseNotes = ["1) 双塔奇兵新增「目标人口(1-6)」配置（默认4，到4人口后停止扩建全力给4核刷星，v24）；2) 千里独行新增「控分上限」配置（0不限，分数达到上限后立即自动退出并调用官方 sendChessSettleRequest 结算）。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/3d2ef8dc270c33cd2a94b22d5d3d8743b3b93f4f';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
