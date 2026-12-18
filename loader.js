@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797602100000;
-    const releaseNotes = ["战宠塔防新增「空位≤N时合成低星保留宠」可配置参数（默认1，支持设0=满格才合），同时将脚本操作节拍从350ms提速到180ms（arena_pvp v14）。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/ae8999c704f56125ff887da56f86acb755bf3c1e';
+    const release = 1797602800000;
+    const releaseNotes = ["战宠塔防新增每局耗时记录：对局中状态栏实时显示「已打 X分Y秒」，每局结算日志记录本局耗时、累计局数与平均耗时（arena_pvp v15）。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/327cabeb93cf61abde38a8cea1da1d97f5b5da3f';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
