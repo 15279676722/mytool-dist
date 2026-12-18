@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797607000000;
-    const releaseNotes = ["战宠塔防新增持久化战绩统计（v20）：记录累计开局数、结算数、胜/负场次、胜率、平均耗时与自动重启次数，刷新/重启后完整保留不丢失，并支持手动「清零战绩」。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a3506039f16f8aaa1a381ca5e810aa55535a88cf';
+    const release = 1797607800000;
+    const releaseNotes = ["修复双塔奇兵打完后卡在战场不退出的BUG（v21）：有超月卡时结算页隐藏了certainBtn只显示免广告双倍watchBtn，现改为优先点watchBtn领双倍并兜底关闭DefenceTowerBattleLayer战场层。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/ae0feb9faacff1b0296383c54f87e7697cc5325a';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
