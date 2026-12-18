@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797599100000;
-    const releaseNotes = ["家园种子礼包改为独立后台并发协程，与种地/施肥/收获/训练100%并行不卡顿；新增模式切换（缺种或肥料<5万时买一轮 / 边种边持续循环买），且单轮回到已买档位自动收尾。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/0fcedd9909e6f3b7ec4ac862e1ee25939166a1d7';
+    const release = 1797599600000;
+    const releaseNotes = ["家园改为三线并行一体化循环：购买种子礼包 + 种地(收获/播种/施肥/升级地块/主线领奖) + 家园训练强化(升天赋/加速/完成) 同时并行执行，互不阻塞，点一次开始全部一起跑。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/f1fdf8157c4c2c88f5ad5803ee254bcb93e707dd';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
