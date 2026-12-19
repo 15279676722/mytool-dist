@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797609800000;
-    const releaseNotes = ["1) 双塔奇兵新增「目标人口(1-6)」配置（默认4，到4人口后停止扩建全力给4核刷星，v24）；2) 千里独行新增「控分上限」配置（0不限，分数达到上限后立即自动退出并调用官方 sendChessSettleRequest 结算）。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/3d2ef8dc270c33cd2a94b22d5d3d8743b3b93f4f';
+    const release = 1797615000000;
+    const releaseNotes = ["「夜间全自动守护」已升级为角斗场 5 大 PK 模式通用（巅峰角斗场 / 双塔奇兵 / 战宠塔防 / 群雄天梯 / 异界争锋）：任一模式均可断线自动刷新、到点等本局结束安全重启、重启进主城自动续打（arena_pvp v25）。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e16b27870d298b4df2856fab8999568cc4e32fb3';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
