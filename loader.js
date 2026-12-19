@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797615000000;
-    const releaseNotes = ["「夜间全自动守护」已升级为角斗场 5 大 PK 模式通用（巅峰角斗场 / 双塔奇兵 / 战宠塔防 / 群雄天梯 / 异界争锋）：任一模式均可断线自动刷新、到点等本局结束安全重启、重启进主城自动续打（arena_pvp v25）。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e16b27870d298b4df2856fab8999568cc4e32fb3';
+    const release = 1797676689847;
+    const releaseNotes = ["双塔奇兵默认斯巴达、敖丙、尼德霍格，目标人口3。秘境支持独立勾选328档，优先补购648档。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/63184f9810b2090330caa8017fcb2d74870c72a5';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
