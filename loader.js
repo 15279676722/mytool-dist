@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797776464940;
-    const releaseNotes = ["巅峰角斗场新增可选策略，刷新次数用完后挑战最低战力对手，允许本场超过战力上限"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e20b9fd8b0b66180f3d2bd4032b1188a8805a6cc';
+    const release = 1797776667162;
+    const releaseNotes = ["巅峰角斗场新增极速模式和钻石购券开关，默认关闭。开启购券后每次补100张，可重复购买。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/8ab58754660083526a596eba576a0a34dad2d7cb';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
