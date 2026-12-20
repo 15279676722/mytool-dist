@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797752193934;
-    const releaseNotes = ["千里独行极限冲分取消残局留帅，恢复正常吃子策略"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/44ea2c56eefb93a672d8e7a5ca2dc7aa5d4f3853';
+    const release = 1797762939954;
+    const releaseNotes = ["巅峰角斗场结算后自动退场并同步排名、余券和对手，冷却不计刷新次数，严格遵守战力上限"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/fe69d54e7d043b9e90f04d4c582bb525fd7c1afb';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
