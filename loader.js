@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797762939954;
-    const releaseNotes = ["巅峰角斗场结算后自动退场并同步排名、余券和对手，冷却不计刷新次数，严格遵守战力上限"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/fe69d54e7d043b9e90f04d4c582bb525fd7c1afb';
+    const release = 1797776077150;
+    const releaseNotes = ["巅峰角斗场恢复约每秒尝试刷新，冷却也计入尝试次数，保留战力上限与退场同步"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/99d3eee4c1813815c3d28015677ce8d0ce73b3cc';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
