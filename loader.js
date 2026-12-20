@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797676689847;
-    const releaseNotes = ["双塔奇兵默认斯巴达、敖丙、尼德霍格，目标人口3。秘境支持独立勾选328档，优先补购648档。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/63184f9810b2090330caa8017fcb2d74870c72a5';
+    const release = 1797752193934;
+    const releaseNotes = ["千里独行极限冲分取消残局留帅，恢复正常吃子策略"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/44ea2c56eefb93a672d8e7a5ca2dc7aa5d4f3853';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
