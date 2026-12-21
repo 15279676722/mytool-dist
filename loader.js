@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797866983039;
-    const releaseNotes = ["幸运扭蛋新增纯扭蛋模式（按输入礼包数连续买礼包连抽，不兑换）"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d6b576ad36e315ade726ff40a500d4b7c02944e6';
+    const release = 1797867127108;
+    const releaseNotes = ["幸运扭蛋/月光宝盒新增单次补购份数配置(1~50份)"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/c71a1d28df9171e13832c34f7c01bbb8db950cb0';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
