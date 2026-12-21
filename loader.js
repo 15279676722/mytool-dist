@@ -1,7 +1,7 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797865652379;
+    const release = 1797866024275;
     const releaseNotes = ["战宠塔防四宠职业与主动技能读取真实配置(arena-pvp-v33)"];
     const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/4fcd94d65a1cd37ea971f1078f3242665427d986';
     const runtimeCommit = base.split('/').pop();
@@ -11,10 +11,10 @@
         base
     ];
     const controlUrls = [
-        'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@master/feature_control.js',
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
+        'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://raw.githack.com/15279676722/mytool-dist/master/feature_control.js',
-        'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js'
+        'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@master/feature_control.js'
     ];
     const commitFeedUrl =
         'https://gh-proxy.com/https://github.com/15279676722/mytool-dist/commits/master.atom';
