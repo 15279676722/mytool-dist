@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797776667162;
-    const releaseNotes = ["巅峰角斗场新增极速模式和钻石购券开关，默认关闭。开启购券后每次补100张，可重复购买。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/8ab58754660083526a596eba576a0a34dad2d7cb';
+    const release = 1797863700543;
+    const releaseNotes = ["战宠塔防新增四宠职业与主动技能动态配置"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/78cc311ff533795e4c7c9b9e267a6f1ea7534c51';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
