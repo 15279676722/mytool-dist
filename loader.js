@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797866622309;
-    const releaseNotes = ["战宠塔防默认配装(猪102/兔203/狗301/猫402)并支持折叠(arena-pvp-v35)"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/81d17763ca048b9037369effa3e184b926dc50c6';
+    const release = 1797866888546;
+    const releaseNotes = ["战宠塔防：灾厄降临释放时机、留猪狗合猫兔、辅助兔保留3只、对面3星时优先合干扰猫(arena-pvp-v36)"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/ae293dbabd9c5b44ef88795d224e88c130dab94b';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
