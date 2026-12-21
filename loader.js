@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797866888546;
-    const releaseNotes = ["战宠塔防：灾厄降临释放时机、留猪狗合猫兔、辅助兔保留3只、对面3星时优先合干扰猫(arena-pvp-v36)"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/ae293dbabd9c5b44ef88795d224e88c130dab94b';
+    const release = 1797866983039;
+    const releaseNotes = ["幸运扭蛋新增纯扭蛋模式（按输入礼包数连续买礼包连抽，不兑换）"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d6b576ad36e315ade726ff40a500d4b7c02944e6';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
