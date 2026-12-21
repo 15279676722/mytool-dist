@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797864632747;
-    const releaseNotes = ["修复战宠塔防面板 esc 未定义报错(arena-pvp-v32)"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d19df806701355a13063a20a6744a328b1cf5446';
+    const release = 1797865652379;
+    const releaseNotes = ["战宠塔防四宠职业与主动技能读取真实配置(arena-pvp-v33)"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/4fcd94d65a1cd37ea971f1078f3242665427d986';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
