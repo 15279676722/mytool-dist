@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797868662184;
-    const releaseNotes = ["运行包版本号改为纯北京时间日期格式"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d3f76c89f72917f0e15b8874dd85e369932feae1';
+    const release = 1797871288572;
+    const releaseNotes = ["双塔奇兵与战宠塔防新增自动买10票开关，并同步到App(arena-pvp-v41)"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e5ecdfbec1ee2268d63c771c81389e1697e8117f';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
