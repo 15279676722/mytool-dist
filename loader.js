@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797867653132;
-    const releaseNotes = ["战宠塔防：硬保留2只辅助兔、开局前严格等待校验职业/技能切换(arena-pvp-v37)"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/dffa53648aeb0fae83d6767d8f5ffd41f90b9285';
+    const release = 1797868248716;
+    const releaseNotes = ["修复狗主动技能索引映射(#0剑如雨下/#1正义守护)(arena-pvp-v38)"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/c085052c7715ab20f07fd1c6fcfd07a1f26f96ad';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
