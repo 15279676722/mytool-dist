@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797868484795;
-    const releaseNotes = ["战宠塔防：出售优先级改为优先卖低星兔(兔>3才卖)，其次低星猫(arena-pvp-v39)"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e620e1cb4f1f34a667255859af3442fc34efc6e5';
+    const release = 1797868583899;
+    const releaseNotes = ["修复控制台运行包版本号不随构建自动更新的问题"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/fd33f2609f8bb483c49f442857cf879e1c9c2929';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
