@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797868583899;
-    const releaseNotes = ["修复控制台运行包版本号不随构建自动更新的问题"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/fd33f2609f8bb483c49f442857cf879e1c9c2929';
+    const release = 1797868662184;
+    const releaseNotes = ["运行包版本号改为纯北京时间日期格式"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d3f76c89f72917f0e15b8874dd85e369932feae1';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
