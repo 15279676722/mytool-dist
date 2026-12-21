@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797866276244;
-    const releaseNotes = ["修复战宠职业下拉框显示宠物名问题，改为控制/输出/干扰(arena-pvp-v34)"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/f7f06a7e23de496c15b5a51977e3c267e20efa4a';
+    const release = 1797866622309;
+    const releaseNotes = ["战宠塔防默认配装(猪102/兔203/狗301/猫402)并支持折叠(arena-pvp-v35)"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/81d17763ca048b9037369effa3e184b926dc50c6';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
