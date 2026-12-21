@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797863700543;
-    const releaseNotes = ["战宠塔防新增四宠职业与主动技能动态配置"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/78cc311ff533795e4c7c9b9e267a6f1ea7534c51';
+    const release = 1797864308575;
+    const releaseNotes = ["战宠塔防新增四宠职业与主动技能动态配置(arena-pvp-v31)"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/160c4b0a928c61faa27ebb59e61dacc592b2e902';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
