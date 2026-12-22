@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797951079844;
-    const releaseNotes = ["群雄天梯蜀国战术AI与战绩统计"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/8c55ce31eecf84d77c249e06bff52c26826f5445';
+    const release = 1797951878584;
+    const releaseNotes = ["群雄天梯蜀国+群雄百搭专属联动AI"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/70b532ce54631b4d1aed70410a2e0314650ac425';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
