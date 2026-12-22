@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797955940736;
-    const releaseNotes = ["群雄天梯常规配卡阶段硬过滤纯白板民兵"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/50cda35b6202e4aa7661932d7ac7250a30989864';
+    const release = 1797958074994;
+    const releaseNotes = ["群雄天梯优化2-3费平滑曲线+核心后排避致命行+换牌日志修正"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/cada04d804cce4830652e8ba8294b49f48e64c42';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
