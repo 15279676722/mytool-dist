@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797952759444;
-    const releaseNotes = ["修复群雄起手换牌/自动3倍速/24张槽位与实时对手血量战绩"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/0bafe83b7efe6ac990211fb8d2285af34777d057';
+    const release = 1797953364565;
+    const releaseNotes = ["群雄天梯P2逐行交战模拟与预判解阵+自动买10票"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/255e7fa7ebc3d51e074a3c810884396b1322a04a';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
