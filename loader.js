@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797954973563;
-    const releaseNotes = ["群雄天梯星级权重拉高+多单位逐行模拟+防吕布白送+全力找2费"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/b2273cafcf441c2437909c35aac6429b984178e0';
+    const release = 1797955651226;
+    const releaseNotes = ["群雄天梯排除白板兵+按真实星级配出全Lv5-6满星蜀群神仙阵"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e7e4e852102e59e7cd217474454b084ef6f8a287';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
