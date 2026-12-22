@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797958074994;
-    const releaseNotes = ["群雄天梯优化2-3费平滑曲线+核心后排避致命行+换牌日志修正"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/cada04d804cce4830652e8ba8294b49f48e64c42';
+    const release = 1797958661927;
+    const releaseNotes = ["群雄卡精简为吕布/荆轲/狄青/貂蝉/谋士，排除蔡文姬/张良/廉颇/白起"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/49a8bdb01c3bddaf0cb838c43819a55113a6f159';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
