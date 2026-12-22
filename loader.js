@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797959665633;
-    const releaseNotes = ["群雄天梯补足诸葛亮/狄青/张飞/荆轲/关羽/吕布大招估值+剔除百夫长"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/f72c5f8eeeaca250b72092da03edcc786730fa56';
+    const release = 1797960216185;
+    const releaseNotes = ["修复objPoolGr飘字空指针报错+自动配卡排除韩信/楚留香"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/c82e981001dfd127f4d8946c1eb076bf5302c784';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
