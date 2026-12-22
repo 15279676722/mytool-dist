@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797960730898;
-    const releaseNotes = ["群雄严格白名单仅保留吕布/荆轲/狄青/貂蝉+20张纯血蜀国"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/17026a258f69e995a1d59ffff814e490c5a33dc0';
+    const release = 1797961326753;
+    const releaseNotes = ["群雄天梯法术须>=5级才带+适配吴国魏国自动配卡与主公光环"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/dceb74097229684819f293cae5272085fdfc692c';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
