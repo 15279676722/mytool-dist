@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797952214090;
-    const releaseNotes = ["群雄天梯自动搭配蜀国+群雄百搭卡组并出战"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/becd236c570c05fe1fc3501d211897faafa3a94f';
+    const release = 1797952586555;
+    const releaseNotes = ["异界争锋新增智能凑羁绊，按来牌选阵、强度接近时优先刺客，自动领取回合奖励并统计前二率。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a4db296194086fb97ebaa27a86c865bb39b720c4';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
