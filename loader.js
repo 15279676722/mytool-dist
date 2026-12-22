@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797960216185;
-    const releaseNotes = ["修复objPoolGr飘字空指针报错+自动配卡排除韩信/楚留香"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/c82e981001dfd127f4d8946c1eb076bf5302c784';
+    const release = 1797960730898;
+    const releaseNotes = ["群雄严格白名单仅保留吕布/荆轲/狄青/貂蝉+20张纯血蜀国"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/17026a258f69e995a1d59ffff814e490c5a33dc0';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
