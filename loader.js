@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797952586555;
-    const releaseNotes = ["异界争锋新增智能凑羁绊，按来牌选阵、强度接近时优先刺客，自动领取回合奖励并统计前二率。"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a4db296194086fb97ebaa27a86c865bb39b720c4';
+    const release = 1797952703333;
+    const releaseNotes = ["修复群雄起手换牌/自动3倍速/24张槽位与实时对手血量战绩"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/5a7c2f92fe88e6cdc93adab248fb86d676324e04';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
