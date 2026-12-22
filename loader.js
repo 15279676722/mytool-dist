@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797955651226;
-    const releaseNotes = ["群雄天梯排除白板兵+按真实星级配出全Lv5-6满星蜀群神仙阵"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e7e4e852102e59e7cd217474454b084ef6f8a287';
+    const release = 1797955940736;
+    const releaseNotes = ["群雄天梯常规配卡阶段硬过滤纯白板民兵"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/50cda35b6202e4aa7661932d7ac7250a30989864';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
