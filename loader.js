@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797953364565;
-    const releaseNotes = ["群雄天梯P2逐行交战模拟与预判解阵+自动买10票"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/255e7fa7ebc3d51e074a3c810884396b1322a04a';
+    const release = 1797953778028;
+    const releaseNotes = ["群雄天梯每回合P2预判与解阵明细日志"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/87111e164f94a297c970b30bcdc7223da1a9de44';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
