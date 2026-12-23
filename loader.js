@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798022280000;
-    const releaseNotes = ["统一北京时间版本号，区分网页运行包和起号脚本版本"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/b1181221776d9d97f2a0253fc64728bb37793e70';
+    const release = 1798031100000;
+    const releaseNotes = ["去掉幸运扭蛋/月光宝盒648礼包份数上限"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/8d9f92884d935df11b50086fc048494ade834ca7';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
