@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798031520000;
-    const releaseNotes = ["幸运扭蛋/月光宝盒单次买上限改为99，总份数不限"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/2883198523d757137385ff3cde8a99bfaf6fe0e2';
+    const release = 1798041960000;
+    const releaseNotes = ["群雄天梯新增落牌测试、武将与法术命中统计及逐回合报告导出"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/8ccef518d623fdd4a39c8c8c362d09153c0166af';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
