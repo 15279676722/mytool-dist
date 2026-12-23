@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798046880000;
-    const releaseNotes = ["群雄魏国法术流 V2：典韦换史官，优化免疫判定、诸葛亮预判和武将站位，增加分阵营统计及战斗记录"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/2bf3757cd822fe66318696e73bd783202103994a';
+    const release = 1798048980000;
+    const releaseNotes = ["修复魏国10费司马懿漏评与估值偏低"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/641053d802ad5f709da6ce348237db2dd7a06254';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
