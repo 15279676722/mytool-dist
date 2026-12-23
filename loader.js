@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798031100000;
-    const releaseNotes = ["去掉幸运扭蛋/月光宝盒648礼包份数上限"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/8d9f92884d935df11b50086fc048494ade834ca7';
+    const release = 1798031520000;
+    const releaseNotes = ["幸运扭蛋/月光宝盒单次买上限改为99，总份数不限"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/2883198523d757137385ff3cde8a99bfaf6fe0e2';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
