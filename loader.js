@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798041960000;
-    const releaseNotes = ["群雄天梯新增落牌测试、武将与法术命中统计及逐回合报告导出"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/8ccef518d623fdd4a39c8c8c362d09153c0166af';
+    const release = 1798043520000;
+    const releaseNotes = ["群雄天梯魏国24张自动组牌采用法术流，复制术换魏国史官，缺卡保留原卡组"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/cfbdd0b737343c45d884e9f8b3b4903d9cfcd996';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
