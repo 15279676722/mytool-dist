@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1797961326753;
-    const releaseNotes = ["群雄天梯法术须>=5级才带+适配吴国魏国自动配卡与主公光环"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/dceb74097229684819f293cae5272085fdfc692c';
+    const release = 1798022280000;
+    const releaseNotes = ["统一北京时间版本号，区分网页运行包和起号脚本版本"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/b1181221776d9d97f2a0253fc64728bb37793e70';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
