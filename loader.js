@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798130280000;
-    const releaseNotes = ["修复群雄天梯开启2倍/多倍时多倍券消耗校验报错"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/817ebd7496db4209d364c8f07b56f1b35bbbf1ca';
+    const release = 1798130520000;
+    const releaseNotes = ["群雄天梯可独立选择魏国 V3.1 同排协同和 V3.2 免疫反制，分开统计战绩"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d8657615e4b757bada0e77f1baf395e16240030c';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
