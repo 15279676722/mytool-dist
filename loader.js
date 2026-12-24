@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798130520000;
-    const releaseNotes = ["群雄天梯可独立选择魏国 V3.1 同排协同和 V3.2 免疫反制，分开统计战绩"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/d8657615e4b757bada0e77f1baf395e16240030c';
+    const release = 1798131780000;
+    const releaseNotes = ["魏国V3.2优化：高露行优先站场、抑制沉默术刷分与低命中预判、提升郭嘉吕布及随机法术估值"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/4f4f29033a8497735549c39e4f4caa1083ce6dbb';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
