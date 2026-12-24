@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798117140000;
-    const releaseNotes = ["群雄天梯新增魏国 V3 免疫反制、分组战绩及新面板，修复钻石补购10张群雄券"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/ce0dc9ba183dbeb3ab46c66fa9a5cb4c0b386562';
+    const release = 1798119000000;
+    const releaseNotes = ["群雄魏国 V3.1：白起、张辽、秦琼协同站位，优化法术顺序、致命防守和防复制，新增决策记录"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/6262cface040f4707800bc509eaf4d62410f4f76';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
