@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798079760000;
-    const releaseNotes = ["群雄天梯双端统一策略编号，修复旧环境兼容性，回退时记录原因"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/5c46838478513ca3c13712ff5cba7e9b78cdc37a';
+    const release = 1798099800000;
+    const releaseNotes = ["群雄魏国 V2 优化解阵、剩余费用与典韦站位，战报增加用费和离场统计"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/ffa55554c562eff02ddda296005fb0210ddbd173';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
