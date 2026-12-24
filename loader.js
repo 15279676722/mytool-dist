@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798123080000;
-    const releaseNotes = ["魏国 V3.2 优化秦琼保护、白起防守、张辽双击预估、复制风险和延迟积分补记"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/8dfe700a71147211a186e3d0f23a9b8ae8d01e5d';
+    const release = 1798130280000;
+    const releaseNotes = ["修复群雄天梯开启2倍/多倍时多倍券消耗校验报错"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/817ebd7496db4209d364c8f07b56f1b35bbbf1ca';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
