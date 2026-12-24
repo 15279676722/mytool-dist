@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798101720000;
-    const releaseNotes = ["群雄魏国V2：4级起自动配入一张炬石轰，结合预判横排解阵"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/dd0f3dd79d2f9d221420456a5b9170d16e6979b2';
+    const release = 1798105860000;
+    const releaseNotes = ["魏国V2加强多人解阵、法术规避、典韦跨行解围和前六回合保血"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/380f345ff8718bb6f34edeb104415d3166208e12';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
