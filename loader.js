@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798048980000;
-    const releaseNotes = ["修复魏国10费司马懿漏评与估值偏低"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/641053d802ad5f709da6ce348237db2dd7a06254';
+    const release = 1798079760000;
+    const releaseNotes = ["群雄天梯双端统一策略编号，修复旧环境兼容性，回退时记录原因"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/5c46838478513ca3c13712ff5cba7e9b78cdc37a';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
