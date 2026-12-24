@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798119000000;
-    const releaseNotes = ["群雄魏国 V3.1：白起、张辽、秦琼协同站位，优化法术顺序、致命防守和防复制，新增决策记录"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/6262cface040f4707800bc509eaf4d62410f4f76';
+    const release = 1798123080000;
+    const releaseNotes = ["魏国 V3.2 优化秦琼保护、白起防守、张辽双击预估、复制风险和延迟积分补记"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/8dfe700a71147211a186e3d0f23a9b8ae8d01e5d';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
