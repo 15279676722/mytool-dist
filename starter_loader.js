@@ -3,8 +3,8 @@
 (function () {
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
-  const loaderVersion = "202612252302";
-  const commit = "4535551d8b4ccab310ec72ad0e2c7ed8fe619298";
+  const loaderVersion = "202612252312";
+  const commit = "8a53ad2817cd89185524d7df9b56e892f3e268c6";
   const stamp = "?t=" + Date.now();
   const urls = [
     "https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@" +
