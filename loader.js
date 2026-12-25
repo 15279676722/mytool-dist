@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798131780000;
-    const releaseNotes = ["魏国V3.2优化：高露行优先站场、抑制沉默术刷分与低命中预判、提升郭嘉吕布及随机法术估值"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/4f4f29033a8497735549c39e4f4caa1083ce6dbb';
+    const release = 1798195920000;
+    const releaseNotes = ["魏国V3.2防双方同出司马懿二次复制"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/e7cfee526ae261778556c1fb8257082593ef4323';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
