@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798275540000;
-    const releaseNotes = ["主线挑战一次，点击挑战当前关，全通复打末关，等待回包时防重复点击"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/a1a5473f5bd3bbfde031028c5d1f64f5aa07eb35';
+    const release = 1798293300000;
+    const releaseNotes = ["魏V3.2优化张辽与荆轲反制"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/39911bacf6cbd663097f8ff3f85f1f2c971e8941';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
