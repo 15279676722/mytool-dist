@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798275120000;
-    const releaseNotes = ["福利面板新增卡死主线挑战修复"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/75517449c5bd434a984385cb9b32cc223ee67f1b';
+    const release = 1798275300000;
+    const releaseNotes = ["修复卡死主线按钮功能键映射"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/27a79e11f8f8f55447466113fcd95faa688f894e';
     const runtimeCommit = base.split('/').pop();
     const versionBases = [
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
