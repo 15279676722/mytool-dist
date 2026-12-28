@@ -5,12 +5,15 @@
     const releaseNotes = ["魏V3.2优化张辽与荆轲反制"];
     const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/39911bacf6cbd663097f8ff3f85f1f2c971e8941';
     const runtimeCommit = base.split('/').pop();
+    const cloudRoot = 'https://106.52.20.145:8443/dist/';
     const versionBases = [
+        cloudRoot + runtimeCommit,
         'https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@' + runtimeCommit,
         'https://gh-proxy.com/' + base,
         base
     ];
     const controlUrls = [
+        cloudRoot + 'feature_control.js',
         'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/feature_control.js',
         'https://raw.githack.com/15279676722/mytool-dist/master/feature_control.js',
@@ -161,6 +164,7 @@
         async function newestLoader(signal) {
             const t=Date.now();
             const urls=[
+                cloudRoot+'loader.js?t='+t,
                 'https://gh-proxy.com/https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/loader.js?t='+t,
                 'https://raw.githubusercontent.com/15279676722/mytool-dist/master/loader.js?t='+t,
                 'https://raw.githubusercontent.com/15279676722/mytool-dist/refs/heads/master/loader.js?t='+t
@@ -261,6 +265,17 @@
                     issuedAt: Date.now()
                 };
                 try {
+                    // Only route version-pinned module reads inside this runtime.
+                    const fetch = async (input, options) => {
+                        const match = typeof input === 'string' && input.match(/mytool-dist[@/]([a-f0-9]{40})\/(arena_pvp|dragontd|bulwark)\.protected\.js(?:\?|$)/);
+                        if (match && (!options?.method || options.method === 'GET')) {
+                            try {
+                                const reply = await window.fetch(cloudRoot+match[1]+'/'+match[2]+'.protected.js',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+                                if(reply.ok)return reply;
+                            } catch (_) {}
+                        }
+                        return window.fetch(input,options);
+                    };
                     eval(code);
                 } finally {
                     delete window.__YD_PROTECTED_RUNTIME__;

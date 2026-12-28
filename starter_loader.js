@@ -7,6 +7,7 @@
   const commit = "4c4f7486d95caed65e3f3c9dd14cf04d8a7860ef";
   const stamp = "?t=" + Date.now();
   const urls = [
+    "https://106.52.20.145:8443/dist/" + commit + "/starter.protected.js" + stamp,
     "https://cdn.jsdelivr.net/gh/15279676722/mytool-dist@" +
       commit + "/starter.protected.js" + stamp,
     "https://gh-proxy.com/https://raw.githubusercontent.com/" +
@@ -40,7 +41,8 @@
     );
     const response = await fetch(url, {
       cache: "no-store",
-      mode: "cors"
+      mode: "cors",
+      ...(typeof AbortSignal !== "undefined" && AbortSignal.timeout ? {signal:AbortSignal.timeout(15000)} : {})
     });
     if (!response.ok) throw new Error("HTTP " + response.status);
     const code = await response.text();
