@@ -1,9 +1,9 @@
 // loader.js —— 先加载功能控制文件，再加载 console.js
 
 (function () {
-    const release = 1798293300000;
-    const releaseNotes = ["魏V3.2优化张辽与荆轲反制"];
-    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/39911bacf6cbd663097f8ff3f85f1f2c971e8941';
+    const release = 1798636980000;
+    const releaseNotes = ["礼包购买补充订单号和回执校验，扭蛋补购显示失败原因，海底寻宝未确认到账时暂停。"];
+    const base = 'https://raw.githubusercontent.com/15279676722/mytool-dist/265f762b43bf41d0cea940603211ce7af6aa1491';
     const runtimeCommit = base.split('/').pop();
     const cloudRoot = 'https://106.52.20.145:8443/dist/';
     const versionBases = [
