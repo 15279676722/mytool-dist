@@ -860,12 +860,14 @@
         if (!w.VOUCHER_API || typeof w.fetch !== 'function' || !recharge || !user || !sid || !actor) {
           return { ok: false, msg: '代金券静默支付接口未就绪，未弹窗购买' };
         }
+        const unitCash=Number(g.Config?.PayItemsConfig?.[pick.payId]?.cash);
+        const orderId=Date.now()+"-"+Array.from(w.crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
         const resp = await w.fetch(w.VOUCHER_API, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           signal: typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(30000) : undefined,
           body: JSON.stringify({
-            action: 'pay',
+            action: 'pay',orderId,
             key: w.VOUCHER_KEY || '',
             username: user,
             playerId: actor,
@@ -879,7 +881,7 @@
           const msg = String(reply.msg || '代金券支付失败');
           return { ok: false, msg, insufficient: /余额不足/.test(msg) };
         }
-        if (!resp.ok || !reply || !reply.ok || !d || Number(d.payId) !== pick.payId || Number(d.count) !== qty || String(d.playerId) !== actor) {
+        if (!resp.ok || !reply || !reply.ok || !d || (d.orderId!=null&&String(d.orderId)!==orderId)||(d.serverId!=null&&Number(d.serverId)!==Number(sid))||["pending","processing","rejected","refunded"].includes(d.status)||String(g.actorModel?.actorID)!==actor||(unitCash>0&&![unitCash,unitCash*qty].includes(Number(d.cost))) || Number(d.payId) !== pick.payId || Number(d.count) !== qty || String(d.playerId) !== actor) {
           return { ok: false, msg: '代金券购买回执未确认，请核对订单' };
         }
         recharge.applyVoucherPayResult(d, pick.payId, qty);
