@@ -3,8 +3,8 @@
 (function () {
   const runtimeToken =
     "yd-starter-20261204-b63f2d1e9a7c4f68-03a5e17c";
-  const loaderVersion = "202612311420";
-  const commit = "822056b1df8edf0fc305675690908088bd939bbe";
+  const loaderVersion = "202612311615";
+  const commit = "16e15e876bf1fcd6d94d3c8d944b1df389053ab7";
   const stamp = "?t=" + Date.now();
   const urls = [
     "https://106.52.20.145:8443/dist/" + commit + "/starter.protected.js" + stamp,
